@@ -16,6 +16,11 @@
   --header-height: 74px;
 }
 
+/* big screens: a slightly wider column, so less empty space either side */
+@media (min-width: 1800px) {
+  :root { --max-width: 1440px; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -61,6 +66,8 @@ a:hover { color: var(--red-dark); }
   align-items: center;
   gap: 2rem;
   height: var(--header-height);
+  max-width: var(--max-width);    /* logo and icons line up with the content */
+  margin: 0 auto;
   padding: 0 var(--gutter);
 }
 
@@ -228,6 +235,14 @@ a:hover { color: var(--red-dark); }
   letter-spacing: 0.01em;
   text-align: center;
   text-transform: uppercase;
+}
+
+/* home page section bands: the width of the content, not the window */
+.latest-episodes > .band,
+.latest-posts > .band {
+  width: calc(min(100%, var(--max-width)) - 2 * var(--gutter));
+  margin: 0 auto;
+  border-radius: 4px;
 }
 
 /* ---------- Latest episodes ---------- */
