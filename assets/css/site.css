@@ -451,6 +451,14 @@ a:hover { color: var(--red-dark); }
 .bts__join:hover,
 .bts__join:focus-visible { background: var(--red-dark); color: var(--white); }
 
+/* "Recent Posts" heading, styled like the Shorts page section titles */
+.bts__posts-title {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 0;
+}
+.bts__posts-title + .bts-grid { padding-top: 0.4rem; }
+
 .bts-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -551,18 +559,27 @@ a:hover { color: var(--red-dark); }
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  --about-gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: var(--about-gap);
   align-items: start;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: clamp(2rem, 5vw, 3rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem);
+  /* a card the width of the content, so the page has a clear end */
+  width: calc(min(100%, var(--max-width)) - 2 * var(--gutter));
+  margin: clamp(2rem, 5vw, 3rem) auto clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: clamp(1rem, 1.8vw, 1.5rem);
+  background: #ebe8e8;
+  border-radius: 4px;
 }
 
-.about__text h1 {
-  margin: 0 0 1rem;
+/* styled like the Shorts page section titles; spans all three columns */
+.about__title {
+  grid-column: 1 / -1;
+  margin: 0 0 calc(1.1rem - var(--about-gap));
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--red);
   font-family: var(--font-heading);
   font-weight: 400;
-  font-size: clamp(1.8rem, 2.6vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   line-height: 1;
   text-transform: uppercase;
 }

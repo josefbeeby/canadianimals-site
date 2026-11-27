@@ -199,6 +199,11 @@ def render_page(posts):
     </div>
     {intro_image()}
   </section>
+  <div class="bts__posts-title">
+    <header class="shorts-section__head">
+      <h2>Recent Posts</h2>
+    </header>
+  </div>
   <ul class="bts-grid">
 {chr(10).join(cards)}
   </ul>
