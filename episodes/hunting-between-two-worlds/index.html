@@ -350,6 +350,15 @@
     toggle.setAttribute('aria-expanded', String(!open));
     document.body.classList.toggle('nav-open', !open);
   });
+
+  // Links to other sites (Patreon, YouTube, Instagram…) open in a new tab
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (link && /^https?:$/.test(link.protocol) && link.host !== location.host) {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }, true);
 </script>
 </body>
 </html>
