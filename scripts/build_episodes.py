@@ -18,6 +18,12 @@ content/episodes/the-ontario-salmon-run.md  ->  /episodes/the-ontario-salmon-run
     ## Transcript
     Optional. The full transcript.
 
+    ## Related Posts
+    Optional. Patreon post links, one per line. Each is shown as a card
+    (date, title, "Read on Patreon") below the notes.
+
+In Notes, a line with just --- separates one note from the next.
+
 Sections left out (or left empty) simply don't appear on the page.
 
 Shorts tagged with this episode in content/shorts.json ("episode": "<slug>")
@@ -113,11 +119,63 @@ def page_shell():
     return head, tail
 
 
+RELATED_CACHE = ROOT / "data" / "patreon-related.json"
+
+
+def related_posts(text):
+    """Title, date and link for each Patreon post linked in a Related Posts
+    section. Looked up once, then remembered in data/patreon-related.json."""
+    import json
+    import urllib.request
+    ids = re.findall(r"patreon\.com/[^\s)]*?(\d{6,})", text)
+    cache = json.loads(RELATED_CACHE.read_text()) if RELATED_CACHE.exists() else {}
+    posts, changed = [], False
+    for pid in ids:
+        if pid not in cache:
+            url = (f"https://www.patreon.com/api/posts/{pid}?fields%5Bpost%5D=title,published_at,url"
+                   "&json-api-use-default-includes=false")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (canadianimals-site-builder)"})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    a = json.load(r)["data"]["attributes"]
+                cache[pid] = {"title": a["title"].strip(), "published": a["published_at"], "url": a["url"]}
+                changed = True
+            except Exception as e:
+                import report
+                report.problem(f"Could not look up the Patreon post {pid} for Related Posts ({e}).")
+                continue
+        posts.append(cache[pid])
+    if changed:
+        RELATED_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        RELATED_CACHE.write_text(json.dumps(cache, indent=2, ensure_ascii=False) + "\n")
+    return posts
+
+
+def post_cards(posts):
+    cards = []
+    for p in posts:
+        cards.append(f"""          <li class="post-card">
+            <a href="{html.escape(p['url'])}">
+              <time class="post-card__date" datetime="{p['published'][:10]}">{nice_date(p['published'])}</time>
+              <h4 class="post-card__title">{html.escape(p['title'], quote=False)}</h4>
+              <span class="post-card__more">Read on Patreon <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>""")
+    return "\n".join(cards)
+
+
+def notes_html(notes):
+    """Each note (separated by a --- line) in its own block."""
+    entries = [e.strip() for e in re.split(r"^\s*---\s*$", notes, flags=re.M) if e.strip()]
+    return "\n".join(f'        <div class="episode__note">\n{markdown(e, 10)}\n        </div>' for e in entries)
+
+
 def render(ep, head, tail, related=()):
     title = html.escape(ep["title"], quote=False)
     vid = html.escape(ep["youtube"])
     s = ep["sections"]
     about, notes, transcript = s.get("about", ""), s.get("notes", ""), s.get("transcript", "")
+    posts = related_posts(s.get("related posts", ""))
     first_para = re.split(r"\n\s*\n", about)[0] if about else ""
     desc = re.sub(r"[*\[\]]|\([^)]*\)", "", first_para).strip()
     if len(desc) > 200:                                  # end on a whole word
@@ -145,8 +203,16 @@ def render(ep, head, tail, related=()):
 {chr(10).join(card(i) for i in related)}
         </ul>"""
 
+    posts_html = ""
+    if posts:
+        posts_html = f"""
+        <h3 class="episode__notes-sub">Related Posts</h3>
+        <ul class="post-list">
+{post_cards(posts)}
+        </ul>"""
+
     lower = ""
-    if transcript or notes or related:
+    if transcript or notes or related or posts:
         parts = []
         if transcript:
             parts.append(f"""    <section class="episode__transcript" aria-labelledby="transcript-heading">
@@ -155,13 +221,14 @@ def render(ep, head, tail, related=()):
 {markdown(transcript, 8)}
       </div>
     </section>""")
-        if notes or related:
-            body = f"\n      <div class=\"episode__notes-body\">\n{markdown(notes, 8)}\n      </div>" if notes else ""
-            extra = " episode__notes--shorts" if related else ""
+        if notes or related or posts:
+            body = f"\n      <div class=\"episode__notes-body\">\n{notes_html(notes)}\n      </div>" if notes else ""
+            # a long column scrolls with the page instead of staying pinned
+            extra = " episode__notes--long" if (related or posts or len(notes) > 600) else ""
             parts.append(f"""    <aside class="episode__notes{extra}" aria-labelledby="notes-heading">
-      <h2 class="episode__heading" id="notes-heading">Episode Notes</h2>{shorts_html}{body}
+      <h2 class="episode__heading" id="notes-heading">Episode Notes</h2>{body}{shorts_html}{posts_html}
     </aside>""")
-        single = "" if (transcript and (notes or related)) else " episode__lower--single"
+        single = "" if (transcript and (notes or related or posts)) else " episode__lower--single"
         lower = f"""
 
   <div class="episode__lower{single}">

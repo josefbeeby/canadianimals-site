@@ -8,6 +8,15 @@ date: "2026-09-01"
 
 We only get to enjoy delicious maple syrup thanks to the sugar maple's ingenious methods for surviving the deep freeze of a Canadian winter, including pumping antifreeze through its cells. In this episode we'll learn all about the sugar maple's multi-pronged (many-branched?) winter defenses.
 
+## Notes
+
+The sugar maples featured in this episode come primarily from a managed copse in Richelieu Vanier Park in Ottawa, also home to Vanier Sugar Shack, the self-described ‘only urban sugar shack in Canada’. It was especially convenient for me as being directly adjacent to Beechwood Cemetery, so I could double up filming turkeys for the Wild Turkeys of Ontario episode while filming sugar maples for this one.
+
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/sugar-maples-and-151328068
+- https://www.patreon.com/canadianimals/posts/maple-syrup-and-169138225
+
 ## Transcript
 
 Overwintering animals in Canada have all kinds of tricks to dodge the worst of it when the weather gets dramatic.

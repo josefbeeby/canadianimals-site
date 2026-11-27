@@ -12,6 +12,22 @@ Alberta is home to an area the size of Portugal that contains some of the most s
 
 About ‘Buffalo’ and the word's use in the episode: We don't actually technically have buffalo in North America. ‘Buffalo’ refers to the animals found in Africa and Asia. There are a few reasons as to why our native Canadian animals also got called buffalo by early colonists and it gets a little messy and linguistic but the fact is if it's from North America, its proper scientific name is bison. In fact, ‘bison bison’. But when speaking about iniskim the translation from the time which has remained to this day has always been ‘Buffalo Stone’. To avoid flipping back and forth between ‘buffalo’ when referring to the stone and ‘bison’ when referring to the animal, I stuck with the one term for both. So now you know. Hope I saved you a comment.
 
+---
+
+The first time I visited the badlands, I was a 13-year-old who wanted nothing more in life than to be a palaeontologist. I was in absolute heaven. I found a long, thin rock about a half-inch long I thought was a bone, but was too embarrassed to ask the staff at the Tyrrell museum about it in case I was wrong and they laughed at me. Knowing what I know about the badlands today, I’m not saying it definitely was a bone, but I’d say my odds were a good deal higher than I gave myself credit for at the time.
+
+Many many years later I had an opportunity to visit for work on a different project. This time I got to accompany staff into the restricted part of the park. The wonderful woman who was acting as my guide brought me to a particular spot, only as remarkable as ‘everywhere else in the badlands’ to my eyes, and told me to look down. There, unmistakable, was not just one bone, but many poking out of the ground. Hadrosaurs, I believe. I very nearly burst into tears on the spot. Certainly part of it was the fulfillment of a childhood fantasy, but something about being met with the vastness of time in such an acute way is emotionally shattering in both a humbling and beautiful way.
+
+---
+
+Another memory of being there when I was 13: casually overturning a rock and finding a scorpion underneath. The idea of Canada as a country with a pseudo-desert was, and is, still shocking, and this felt a little like seeing a resplendent tropical bird in the Yukon.
+
+I carried that memory into filming for this episode. Surely if 13-year-old me, casually and without purpose, could flip a random rock and find a scorpion, adult me with a mind to it could not only find but film that scorpion - maybe multiple scorpions! But no. Not a single one. Maybe it was the time of year, late October, maybe I had just gotten really lucky, but the badlands I visited for this episode were stubbornly quiet and still. Birds, sure, mule deer, thank goodness, but no rattlesnakes, no scorpions, and a quick fix in the edit to represent them with a faux-3D treatment on my footage and some stock imagery.
+
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/triptychs-and-of-171813074
+
 ## Transcript
 
 In October of 2022, I flew into Alberta for a whirlwind trip - far too short to explore a province where you can hike endless prairies in the morning, crawl over sculpted badlands in the afternoon and climb a mountain in the evening.

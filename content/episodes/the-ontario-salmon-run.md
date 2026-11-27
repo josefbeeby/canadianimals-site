@@ -8,6 +8,24 @@ date: "2025-01-06"
 
 Every fall, rivers across Southern Ontario are filled with zombies. We're gonna learn about where they came from, the incredible navigation systems that let them find their way back home, and the staggering impact they have on the ecosystem around them - far beyond what you might expect.
 
+## Notes
+
+Basically all of the salmon filmed for this episode were in the Humber River, close to the lowest dam near Old Mill road. And every single one of them is the result of a reintroduction. The original Atlantic Salmon of lake Ontario are extinct.
+
+How’d that happen? There’s a big clue in a name that pops up all over the area: Old Mill. In fact the Humber River used to have 13 mills and none of them were particularly responsible with their ecological impact, dumping harmful material directly into the river where it poisoned the water and the fish and eventually killed off all of the salmon.
+
+The salmon have since been introduced, and the mills are all gone or converted into boutique hotels, so they’ve got a second chance at using the river as a successful spawning ground. If you want a little more detail on this story [here’s a nice article about it](https://www.rciscience.ca/blog/an-upstream-adventure).
+
+---
+
+The black bear who makes an appearance near the end of the episode has a funny story behind it. It was shot in 2016 while I was out on a different project. The assignment for the day was to get some underwater footage with a GoPro on a monopod from a boat. I’d gathered all the gear, gotten in the boat, hauled out to a shallow spot with plant growth I thought would make for good underwater scenes, pulled out the trusty GoPro and… realized I didn’t have a MicroSD with me. Rookie mistake.
+
+And as I’m sitting in the boat thinking how stupid it was to go to all that trouble and haul all the way out here for nothing, a bit of movement catches my eye and I turn to see a black bear poking his way across the shore about fifty feet away.
+
+Now, dumb as I was to not triple - or double - or single-check the GoPro for a card, what I had done is bring all my gear including my primary camera at the time - an Ursa Mini 4K, fittingly enough. I frantically set up the tripod, got a 400mm lens on it, and did my best with the boat rocking in the current and buffeted by the wind.
+
+At the time, the footage was basically unusable. I think I pulled maybe four usable seconds out of maybe ten minutes. The length of the lens and the instability of the boat was just a losing combination. But in the ten years - good lord, ten years - since then, post-stabilization technology has gone from ‘terrible’ to ‘a little less terrible’ so I was able to salvage much more of the footage I thought was a lost cause.
+
 ## Transcript
 
 Every fall, Canadian rivers are filled with zombies.

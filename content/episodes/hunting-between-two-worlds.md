@@ -8,6 +8,23 @@ date: "2026-07-01"
 
 As wildlife across Canada fights a season of scarcity, a select few have access to a secret oasis - hidden beneath the ice is a veritable smorgasbord... if you can reach it, and if you can see it. Today: the waterfowl who take full advantage, the unexpected challenges it gives them, and the brilliant adaptation that one group in particular - mergansers - have evolved to overcome them.
 
+## Notes
+
+This episode was pretty dominated by my hilarious winter’s worth of misidentification. As you can read in the related posts below, I went a long time believing the red-breasted mergansers I was filming were raggedy hooded mergansers out of their breeding plumage. When I finally realized my mistake, months later, it was an existential crisis moment for the episode.
+
+It was only thanks to my mom and a borderline miraculous, single hooded merganser right when I needed one that I was able to finish the episode properly. You can still see the vestiges of that abrupt pivot in the narration though. I make sure to clarify that while the central ocular phenomenon in the episode has only been deeply studied in hooded mergansers, there’s a reasonable assumption that you’d find the same adaptation in all three species since they’re so closely genetically linked and hooded mergansers probably haven’t split from their cousins for long enough to develop it independently. That’s true, and fact-checked, but… also an excuse to let me use footage of any of our three Canadian species in the episode, too.
+
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/missing-145822443
+- https://www.patreon.com/canadianimals/posts/high-park-hooded-145903172
+- https://www.patreon.com/canadianimals/posts/at-last-147406587
+- https://www.patreon.com/canadianimals/posts/morning-at-bay-148283535
+- https://www.patreon.com/canadianimals/posts/merganser-mea-148510259
+- https://www.patreon.com/canadianimals/posts/merganser-156624712
+- https://www.patreon.com/canadianimals/posts/tommy-thompson-163623696
+- https://www.patreon.com/canadianimals/posts/image-and-diving-163850974
+
 ## Transcript
 
 Welcome to the food desert of Canada’s wilderness in mid-winter. Any animals choosing to stick it out here rather than flee south or tap out and hibernate have to devote a huge chunk of their day - every day - picking across it for minuscule scraps.

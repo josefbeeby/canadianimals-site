@@ -10,6 +10,33 @@ Kicking off a new batch of episodes with the story of how a diminutive bird make
 
 How do they do it? They’ve got an arsenal of biological and social adaptations to make it to spring. But maybe the most impressive has to do with how they store and retrieve enough food in a barren landscape. It’s a feat of neuroplasticity so profound it wasn’t believed at first, and an enduring mystery driven by cutting edge science - all in an eleven gram bird.
 
+## Notes
+
+If you too would like to dig into the science behind this episode, you can check out the research papers I referenced.
+
+[The original 1995 study on hippocampal growth is here](https://www.researchgate.net/file.PostFileLoader.html?id=545b8221d11b8bb03a8b4654&assetKey=AS%3A273632884920332%401442250571636) - note that it’s a direct link to a PDF because every other site I could find wants you to pay for it.
+
+[The followup 2010 study is here](https://uwo.scholaris.ca/bitstreams/e87095ad-c716-4905-b97d-46142011821f/download).
+
+And the more recent followup study, the one the episode focuses on that used the simulated environment, multiple cameras and neural-network reconstruction of chickadee movement and behaviour, [can be found here](https://pmc.ncbi.nlm.nih.gov/articles/PMC10349996/).
+
+---
+
+Chickadees were a great subject candidate because they’re plentiful and boisterous in the winter, even in urban environments where they can be borderline tame. But the trade-off is: they’re easy to find, much harder to film. They’re constantly on the move, ping-ponging between branches like it’s a game to stay out of your shot. For every thirty minutes I’d spend chasing them around a tree with my 400mm lens I’d get maybe 30 seconds of usable footage. The chickadees you see in this episode are from High Park and Leslie St Spit in Toronto, and Jack Pine Trail outside Ottawa.
+
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/elusive-black-at-145388418
+- https://www.patreon.com/canadianimals/posts/winter-waste-149868935
+- https://www.patreon.com/canadianimals/posts/jack-pine-trail-151328115
+- https://www.patreon.com/canadianimals/posts/sociable-160038855
+- https://www.patreon.com/canadianimals/posts/chickadees-are-160709972
+- https://www.patreon.com/canadianimals/posts/faking-winter-160895800
+- https://www.patreon.com/canadianimals/posts/should-we-hand-161167881
+- https://www.patreon.com/canadianimals/posts/neuroplasticity-161339731
+- https://www.patreon.com/canadianimals/posts/canadas-five-161523472
+- https://www.patreon.com/canadianimals/posts/carolina-are-on-161866953
+
 ## Transcript
 
 Triple-A battery. You’ve probably held one of these in your hand at some point, right?

@@ -154,6 +154,14 @@ def render_cards(posts):
     return "\n".join(cards)
 
 
+def intro_image():
+    """The picture beside the intro: assets/img/behind-the-scenes.jpg (1600 x 900),
+    or a grey placeholder of the same shape until that file exists."""
+    if (ROOT / "assets" / "img" / "behind-the-scenes.jpg").exists():
+        return '<img class="bts__intro-image" src="/assets/img/behind-the-scenes.jpg" alt="" width="1600" height="900">'
+    return '<div class="bts__intro-image bts__intro-image--placeholder" aria-hidden="true">Image 1600 × 900</div>'
+
+
 def render_page(posts):
     cards = []
     for p in posts:
@@ -183,10 +191,13 @@ def render_page(posts):
     main = f"""<main class="bts">
   <h1 class="band">Behind The Scenes</h1>
   <section class="bts__intro">
-    <div class="bts__intro-text">
+    <div class="bts__intro-main">
+      <div class="bts__intro-text">
 {intro}
+      </div>
+      <a class="bts__join" href="{PATREON}">Join on Patreon</a>
     </div>
-    <a class="bts__join" href="{PATREON}">Join on Patreon</a>
+    {intro_image()}
   </section>
   <ul class="bts-grid">
 {chr(10).join(cards)}

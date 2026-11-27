@@ -27,6 +27,7 @@ from build_episodes import CONTENT as EPISODES, markdown, page_shell, read_episo
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "shorts.json"
 OUT = ROOT / "shorts" / "index.html"
+INDEX = ROOT / "index.html"
 TEXT = ROOT / "data" / "shorts-text.json"
 
 
@@ -135,7 +136,7 @@ PLAYER = """
     if (!s) { location.href = fallbackUrl; return; }
     const src = s.platform === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${s.video}?autoplay=1&rel=0`
-      : `https://www.instagram.com/reel/${s.video}/embed/`;
+      : `https://www.instagram.com/p/${s.video}/embed/`;
     const video = $('.short-player__video');
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
@@ -171,6 +172,26 @@ PLAYER = """
 """
 
 
+HOME_COUNT = 6   # newest one-offs shown on the home page
+
+
+def write_home(shorts):
+    """Fill the Latest Shorts block on the home page (between its markers)."""
+    page = INDEX.read_text()
+    start, end = "<!-- latest-shorts:start -->", "<!-- latest-shorts:end -->"
+    if start not in page or end not in page:
+        return
+    block = f"""{start}
+      <ul class="short-grid short-grid--row">
+{chr(10).join(card(s) for s in shorts[:HOME_COUNT])}
+      </ul>
+{PLAYER}
+      {end}"""
+    before, rest = page.split(start, 1)
+    _, after = rest.split(end, 1)
+    INDEX.write_text(before + block + after)
+
+
 def main():
     shorts, series, hidden = load()
     write_text(shorts, series)
@@ -204,6 +225,7 @@ def main():
 {PLAYER}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(head + main_html + tail)
+    write_home(shorts)
     print(f"Shorts page built: {len(shorts)} shorts, {len(series)} series, "
           f"{sum(len(s['items']) for s in series)} series parts, {len(hidden)} hidden.")
     return 0

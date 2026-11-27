@@ -132,8 +132,13 @@
         <p>Who knew we were all pouring antifreeze on our pancakes.</p>
       </div>
     </section>
-    <aside class="episode__notes episode__notes--shorts" aria-labelledby="notes-heading">
+    <aside class="episode__notes episode__notes--long" aria-labelledby="notes-heading">
       <h2 class="episode__heading" id="notes-heading">Episode Notes</h2>
+      <div class="episode__notes-body">
+        <div class="episode__note">
+          <p>The sugar maples featured in this episode come primarily from a managed copse in Richelieu Vanier Park in Ottawa, also home to Vanier Sugar Shack, the self-described ‘only urban sugar shack in Canada’. It was especially convenient for me as being directly adjacent to Beechwood Cemetery, so I could double up filming turkeys for the Wild Turkeys of Ontario episode while filming sugar maples for this one.</p>
+        </div>
+      </div>
         <h3 class="episode__notes-sub">Related Shorts</h3>
         <ul class="short-grid short-grid--compact">
         <li class="short-card">
@@ -154,6 +159,23 @@
             <h3 class="short-card__title">Supercooling</h3>
           </a>
         </li>
+        </ul>
+        <h3 class="episode__notes-sub">Related Posts</h3>
+        <ul class="post-list">
+          <li class="post-card">
+            <a href="https://www.patreon.com/canadianimals/posts/sugar-maples-and-151328068">
+              <time class="post-card__date" datetime="2026-03-02">March 2, 2026</time>
+              <h4 class="post-card__title">Sugar Maples and Droning on about Drones</h4>
+              <span class="post-card__more">Read on Patreon <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li class="post-card">
+            <a href="https://www.patreon.com/canadianimals/posts/maple-syrup-and-169138225">
+              <time class="post-card__date" datetime="2026-09-10">September 10, 2026</time>
+              <h4 class="post-card__title">Maple Syrup and Climate Change</h4>
+              <span class="post-card__more">Read on Patreon <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
         </ul>
     </aside>
   </div>
@@ -190,7 +212,7 @@
     if (!s) { location.href = fallbackUrl; return; }
     const src = s.platform === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${s.video}?autoplay=1&rel=0`
-      : `https://www.instagram.com/reel/${s.video}/embed/`;
+      : `https://www.instagram.com/p/${s.video}/embed/`;
     const video = $('.short-player__video');
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;

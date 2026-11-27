@@ -10,6 +10,17 @@ For 70 years, Ontario had 0 wild turkeys. To bring them back, we traded away moo
 
 On the way we’ll visit historic Beechwood Cemetery in Ottawa, meet turkey crusader Dr. Dave Ankney and find out why all previous efforts at turkey reintroduction failed.
 
+## Notes
+
+For years of visiting family in Ottawa I’d been fascinated by the incongruity of seeing big honkin’ - gobblin’? - turkeys just imperiously strutting their stuff in a cemetery. It was too good an image not to pursue and, as is so often the case, once you start digging into it, a delightful story tends to just offer itself up. This was no exception.
+
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/holiday-turkeys-147260762
+- https://www.patreon.com/canadianimals/posts/graveyard-round-151326267
+- https://www.patreon.com/canadianimals/posts/mud-lake-153206388
+- https://www.patreon.com/canadianimals/posts/small-digression-153375468
+
 ## Transcript
 
 Beechwood cemetery, in Ottawa. Founded just 14 years after Ottawa was selected by Queen Victoria as the capital of the Dominion of Canada, its peaceful paths meander through more than a century of history and expansion, stately monuments and weathered stone.

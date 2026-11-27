@@ -76,7 +76,7 @@
   <h1 class="band">Shorts</h1>
   <nav class="shorts-nav" aria-label="Shorts sections">
     <ul>
-      <li><a href="#one-offs">One-offs <span>36</span></a></li>
+      <li><a href="#one-offs">One-offs <span>37</span></a></li>
       <li class="shorts-nav__divider" aria-hidden="true"></li>
       <li class="shorts-nav__label">Series</li>
       <li><a href="#reading-rocks">Reading Rocks <span>7</span></a></li>
@@ -91,7 +91,7 @@
   <section class="shorts-section" id="one-offs" aria-labelledby="one-offs-heading">
     <header class="shorts-section__head">
       <h2 id="one-offs-heading">One-offs</h2>
-      <p class="shorts-section__meta">36 shorts</p>
+      <p class="shorts-section__meta">37 shorts</p>
     </header>
     <ul class="short-grid">
         <li class="short-card">
@@ -236,6 +236,15 @@
               <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
             <h3 class="short-card__title">How New Brunswick Chose its Provincial Bird</h3>
+          </a>
+        </li>
+        <li class="short-card">
+          <a href="https://www.instagram.com/p/DZVLUu_o4Ft/" data-short="DZVLUu_o4Ft">
+            <div class="short-card__thumb">
+              <img src="/assets/img/shorts/DZVLUu_o4Ft.jpg" alt="" loading="lazy" width="540" height="960">
+              <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <h3 class="short-card__title">Speaking Chickadee</h3>
           </a>
         </li>
         <li class="short-card">
@@ -944,7 +953,7 @@
     if (!s) { location.href = fallbackUrl; return; }
     const src = s.platform === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${s.video}?autoplay=1&rel=0`
-      : `https://www.instagram.com/reel/${s.video}/embed/`;
+      : `https://www.instagram.com/p/${s.video}/embed/`;
     const video = $('.short-player__video');
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
