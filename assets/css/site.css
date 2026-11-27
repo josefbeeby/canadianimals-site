@@ -398,13 +398,19 @@ a:hover { color: var(--red-dark); }
 
 /* ---------- Behind The Scenes (Patreon previews) ---------- */
 
+/* intro text on the left, in line with the cards below; Join button underneath */
 .bts__intro {
-  max-width: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 760px);
+  row-gap: 1.5rem;
+  justify-items: start;
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: clamp(2rem, 4vw, 3rem) var(--gutter) 0;
-  text-align: center;
 }
 .bts__intro-text p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.65; }
+.bts__intro-text p:last-child { margin-bottom: 0; }
+.bts__intro .bts__join { margin-top: 0; white-space: nowrap; }
 .bts__join {
   display: inline-block;
   margin-top: 0.5rem;
