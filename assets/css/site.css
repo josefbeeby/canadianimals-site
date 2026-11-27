@@ -415,6 +415,7 @@ a:hover { color: var(--red-dark); }
 .bts__intro .bts__join { margin-top: 1.5rem; white-space: nowrap; }
 .bts__intro-image {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 4px;
