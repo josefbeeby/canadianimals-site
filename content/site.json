@@ -1,0 +1,5 @@
+{
+  "_help": "url is the address the site is served from. While live is false, search engines are asked to stay away (robots.txt) so the test copy isn't indexed alongside the Squarespace site. At go-live: set url to https://www.canadianimals.com and live to true, then run scripts/build_site.py.",
+  "url": "https://new.canadianimals.com",
+  "live": false
+}

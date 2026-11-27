@@ -1,0 +1,3 @@
+# Patreon post IDs to keep off the site, one per line.
+# The ID is the number at the end of a post's URL, e.g.
+# patreon.com/posts/talkin-turkey-175599608  ->  175599608

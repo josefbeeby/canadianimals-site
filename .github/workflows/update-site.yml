@@ -1,0 +1,110 @@
+# Keeps the site up to date and publishes it to GitHub Pages.
+#
+# Runs once a day, whenever you push a change, and on demand
+# (Actions tab -> "Update and publish the site" -> Run workflow).
+#
+# 1. Checks YouTube and Patreon for anything new and adds it.
+# 2. Rebuilds every page.
+# 3. Saves any changes back to the repository.
+# 4. Opens a GitHub issue (which GitHub emails to you) when something new went
+#    live, or when YouTube or Patreon couldn't be read.
+# 5. Publishes the site.
+
+name: Update and publish the site
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # every day at 11:17 UTC (6:17 or 7:17 in Toronto)
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # save the updates
+  issues: write     # email you about them
+  pages: write      # publish
+  id-token: write   # publish
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      REPORT_DIR: /tmp/site-report   # outside the site folder, so it's never published
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check YouTube and Patreon for new content
+        run: |
+          python3 scripts/update_youtube.py
+          python3 scripts/update_patreon.py
+
+      - name: Build the pages
+        run: |
+          python3 scripts/build_episodes.py
+          python3 scripts/build_shorts.py
+          python3 scripts/build_site.py
+
+      - name: Save changes
+        run: |
+          git config user.name "canadianimals-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Automatic update from YouTube and Patreon"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Email about anything new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s "$REPORT_DIR/added.md" ] || { echo "Nothing new."; exit 0; }
+          {
+            echo "@${{ github.repository_owner }} this just went live on the site:"
+            echo
+            cat "$REPORT_DIR/added.md"
+            echo
+            echo "Nothing needs doing unless you want to make edits. Close this issue once you've had a look."
+          } > "$REPORT_DIR/added-body.md"
+          gh issue create --title "New on the site ($(date -u +%Y-%m-%d))" --body-file "$REPORT_DIR/added-body.md"
+
+      - name: Email about problems (once, until the issue is closed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s "$REPORT_DIR/problems.md" ] || { echo "No problems."; exit 0; }
+          title="The automatic update ran into a problem"
+          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            {
+              echo "@${{ github.repository_owner }} the daily update couldn't do everything. The site itself is fine; it just wasn't updated from:"
+              echo
+              cat "$REPORT_DIR/problems.md"
+              echo
+              echo "This is often a one-off. If it keeps happening, the details are in the Actions tab. Close this issue once it's sorted; you'll only get one email until then."
+            } > "$REPORT_DIR/problems-body.md"
+            gh issue create --title "$title" --body-file "$REPORT_DIR/problems-body.md"
+          else
+            echo "An issue about this is already open; not opening another."
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

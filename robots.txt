@@ -1,0 +1,4 @@
+# Test copy of the site: search engines are asked to stay away.
+# This is replaced automatically once content/site.json says "live": true.
+User-agent: *
+Disallow: /
