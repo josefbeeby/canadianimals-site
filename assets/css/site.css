@@ -688,9 +688,15 @@ a:hover { color: var(--red-dark); }
   padding-top: 1.5rem;
   border-top: 1px solid rgba(18, 18, 18, 0.15);
 }
-.episode__notes-body { margin-bottom: 2rem; }
+.episode__notes-body { margin-bottom: 1.5rem; }
+.episode__notes .short-grid--compact { margin-bottom: 1.5rem; }
+/* the same thin line as between notes, before Related Shorts / Related Posts */
 .episode__notes-body + .episode__notes-sub,
-.short-grid--compact + .episode__notes-sub { margin-top: 0.5rem; }
+.short-grid--compact + .episode__notes-sub {
+  margin-top: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(18, 18, 18, 0.15);
+}
 .post-list { display: grid; gap: 0.9rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
 .post-list .post-card a { padding: 1rem 1.2rem 0.95rem; }
 .post-list .post-card__title { font-size: 1.3rem; }
