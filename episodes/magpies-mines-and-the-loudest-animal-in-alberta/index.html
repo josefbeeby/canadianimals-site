@@ -89,7 +89,7 @@
     </div>
   </section>
 
-  <div class="episode__lower episode__lower--single">
+  <div class="episode__lower">
     <section class="episode__transcript" aria-labelledby="transcript-heading">
       <h2 class="episode__heading" id="transcript-heading">Transcript</h2>
       <div class="episode__transcript-text">
@@ -160,8 +160,89 @@
         <p>And for now, that is the end of our sojourn into Alberta. As I said in the last episode, this was a whirlwind trip, shamefully short to even scratch the surface of what this province has to offer. I can’t wait for another chance to keep exploring it.</p>
       </div>
     </section>
+    <aside class="episode__notes episode__notes--long" aria-labelledby="notes-heading">
+      <h2 class="episode__heading" id="notes-heading">Episode Notes</h2>
+        <h3 class="episode__notes-sub">Related Shorts</h3>
+        <ul class="short-grid short-grid--compact">
+        <li class="short-card">
+          <a href="https://www.youtube.com/watch?v=NnlGIeuATs4" data-short="CqvXt6nMh_y">
+            <div class="short-card__thumb">
+              <img src="/assets/img/shorts/CqvXt6nMh_y.jpg" alt="" loading="lazy" width="540" height="960">
+              <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <h3 class="short-card__title">More Stories I Wish I Could Tell</h3>
+          </a>
+        </li>
+        </ul>
+    </aside>
   </div>
 </main>
+<dialog class="short-player" aria-labelledby="short-player-title">
+  <div class="short-player__inner">
+    <div class="short-player__video"></div>
+    <div class="short-player__info">
+      <p class="short-player__group"></p>
+      <h2 class="short-player__title" id="short-player-title"></h2>
+      <div class="short-player__caption"></div>
+      <div class="short-player__notes"></div>
+      <p class="short-player__episode">From the episode <a href="#"></a></p>
+      <details class="short-player__transcript"><summary>Transcript</summary><div></div></details>
+      <p class="short-player__link"><a href="#" target="_blank" rel="noopener"></a></p>
+    </div>
+    <button class="short-player__close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.querySelector('.short-player');
+  const $ = s => dialog.querySelector(s);
+  let text = null;
+
+  async function open(key, fallbackUrl) {
+    try {
+      text = text || await (await fetch('/data/shorts-text.json')).json();
+    } catch (e) { location.href = fallbackUrl; return; }
+    const s = text[key];
+    if (!s) { location.href = fallbackUrl; return; }
+    const src = s.platform === 'youtube'
+      ? `https://www.youtube-nocookie.com/embed/${s.video}?autoplay=1&rel=0`
+      : `https://www.instagram.com/p/${s.video}/embed/`;
+    const video = $('.short-player__video');
+    video.className = 'short-player__video is-' + s.platform;
+    video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    $('.short-player__group').textContent = s.group || '';
+    $('.short-player__title').textContent = s.title;
+    $('.short-player__caption').innerHTML = s.caption || '';
+    $('.short-player__notes').innerHTML = s.notes ? '<h3>Notes</h3>' + s.notes : '';
+    const ep = $('.short-player__episode');
+    ep.hidden = !s.episode || location.pathname === s.episode.url;   // no link to the page you're on
+    if (s.episode) { ep.querySelector('a').href = s.episode.url; ep.querySelector('a').textContent = s.episode.title; }
+    const t = $('.short-player__transcript');
+    t.hidden = !s.transcript; t.open = false;
+    t.querySelector('div').innerHTML = s.transcript || '';
+    const link = $('.short-player__link a');
+    link.href = s.url;
+    link.textContent = s.platform === 'youtube' ? 'Watch on YouTube →' : 'View on Instagram →';
+    $('.short-player__info').scrollTop = 0;
+    dialog.showModal();
+  }
+
+  function close() { dialog.close(); }
+  dialog.addEventListener('close', () => { $('.short-player__video').innerHTML = ''; });
+  dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+  $('.short-player__close').addEventListener('click', close);
+
+  document.querySelectorAll('[data-short]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
+    e.preventDefault();
+    open(a.dataset.short, a.href);
+  }));
+})();
+</script>
+
 
 <footer class="site-footer">
   <div class="site-footer__inner">
