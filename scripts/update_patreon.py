@@ -13,6 +13,8 @@ home page's Behind The Scenes section.
   saves the post's image to assets/img/patreon/, because Patreon's own image
   links expire after a few weeks. Both are only fetched once per post, and
   images for posts that drop off the page are deleted again.
+- A post that wasn't there (or wasn't public) last time is included in the
+  "New on the site" email.
 - Saves what it found to data/patreon.json, rewrites the block between the
   latest-posts:start / :end markers in index.html, and builds
   /behind-the-scenes/ with the intro text from content/behind-the-scenes.md.
@@ -257,6 +259,13 @@ def main():
     for f in IMAGES.glob("*"):
         if f.name not in keep:
             f.unlink()
+    # email about posts that just became readable (never an older one moving up a spot)
+    if known:
+        for p in shown:
+            if not known.get(p["id"], {}).get("public"):
+                print(f"Added: {p['title']}")
+                report.added(f"- **New Behind The Scenes post:** {p['title']} ({p['url']}). "
+                             f"To take it off the site, add {p['id']} to `data/patreon-hidden.txt`.")
     print(f"{len(posts)} posts read; {len(shown)} on Behind The Scenes. Latest:")
     for p in shown[:LATEST_COUNT]:
         print(f"  {p['published'][:10]}  {p['title']}  ->  {p['url']}")
