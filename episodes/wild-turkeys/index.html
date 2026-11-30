@@ -228,7 +228,7 @@
 
   async function open(key, fallbackUrl) {
     try {
-      text = text || await (await fetch('/data/shorts-text.json')).json();
+      text = text || await (await fetch('/data/shorts-text.json', {cache: 'no-cache'})).json();
     } catch (e) { location.href = fallbackUrl; return; }
     const s = text[key];
     if (!s) { location.href = fallbackUrl; return; }
