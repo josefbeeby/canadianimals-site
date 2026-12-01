@@ -1,7 +1,7 @@
 # Canadianimals website
 
-A plain HTML site published with GitHub Pages. Once a day, GitHub checks
-YouTube and Patreon, adds anything new, rebuilds the pages and publishes them.
+A plain HTML site published with GitHub Pages. Every 3 hours or so, GitHub
+checks YouTube and Patreon, adds anything new, rebuilds the pages and publishes them.
 When something new goes live, or something goes wrong, GitHub opens an issue
 and emails you.
 

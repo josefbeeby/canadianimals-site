@@ -1,6 +1,6 @@
 # Keeps the site up to date and publishes it to GitHub Pages.
 #
-# Runs once a day, whenever you push a change, and on demand
+# Runs every 3 hours (GitHub often starts these late), whenever you push a change, and on demand
 # (Actions tab -> "Update and publish the site" -> Run workflow).
 #
 # 1. Checks YouTube and Patreon for anything new and adds it.
@@ -14,7 +14,7 @@ name: Update and publish the site
 
 on:
   schedule:
-    - cron: "17 11 * * *"   # every day at 11:17 UTC (6:17 or 7:17 in Toronto)
+    - cron: "17 */3 * * *"   # 17 minutes past every third hour, UTC
   push:
     branches: [main]
   workflow_dispatch:
@@ -83,7 +83,7 @@ jobs:
           title="The automatic update ran into a problem"
           if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
             {
-              echo "@${{ github.repository_owner }} the daily update couldn't do everything. The site itself is fine; it just wasn't updated from:"
+              echo "@${{ github.repository_owner }} the automatic update couldn't do everything. The site itself is fine; it just wasn't updated from:"
               echo
               cat "$REPORT_DIR/problems.md"
               echo
