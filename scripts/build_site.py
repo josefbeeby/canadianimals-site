@@ -49,7 +49,7 @@ def build_about():
     head, tail = shell("/about/", "About — Canadianimals",
                        "Canadianimals is a short-form web series celebrating Canadian wilderness and wildlife.")
     (ROOT / "about").mkdir(exist_ok=True)
-    (ROOT / "about" / "index.html").write_text(f"{head}<main>\n{main.rstrip()}\n</main>{tail}")
+    (ROOT / "about" / "index.html").write_text(f'{head}<main>\n  <h1 class="band">About</h1>\n{main.rstrip()}\n</main>{tail}')
 
 
 def build_404():

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore — Canadianimals</title>
+  <meta name="description" content="Browse Canadianimals episodes and Shorts by subject, or find them on a map of where they were filmed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <!-- share:start -->
+  <!-- share:end -->
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__logo" href="/" aria-label="Canadianimals home">
+      <img src="/assets/img/logo.png" alt="Canadianimals" width="1000" height="222">
+    </a>
+
+    <button class="site-header__menu-toggle" aria-expanded="false" aria-controls="site-menu">
+      <span class="visually-hidden">Menu</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <div class="site-header__menu" id="site-menu">
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/episodes/">Episodes</a></li>
+        <li><a href="/shorts/">Shorts</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/explore/" aria-current="page">Explore</a></li>
+        <li><a href="/behind-the-scenes/">Behind The Scenes</a></li>
+      </ul>
+    </nav>
+
+    <ul class="social" aria-label="Canadianimals on social media">
+      <li>
+        <a href="https://www.youtube.com/channel/UCL41B7UyXcN78WXp2Jw5oZg" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.patreon.com/canadianimals" aria-label="Patreon">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@canadianimals" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/canadianimals/" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg>
+        </a>
+      </li>
+    </ul>
+    </div>
+  </div>
+</header>
+
+<main class="explore">
+  <h1 class="band">Explore</h1>
+  <div class="explore-tabs" role="tablist" aria-label="Ways to explore">
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="true">Browse</button>
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
+  </div>
+
+  <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse">
+    <nav class="shorts-nav explore-nav" aria-label="Subjects">
+      <ul>
+        <li class="shorts-nav__label">Subjects</li>
+      <li><a href="#aquatic-animals" data-subject="aquatic-animals">Aquatic Animals <span>22</span></a></li>
+      <li><a href="#bugs" data-subject="bugs">Bugs <span>8</span></a></li>
+      <li><a href="#birds" data-subject="birds">Birds <span>26</span></a></li>
+      <li><a href="#winter" data-subject="winter">Winter <span>7</span></a></li>
+      <li><a href="#plants" data-subject="plants">Plants <span>6</span></a></li>
+      <li><a href="#geology-and-landscapes" data-subject="geology-and-landscapes">Geology &amp; Landscapes <span>15</span></a></li>
+      <li><a href="#evolution" data-subject="evolution">Evolution <span>8</span></a></li>
+      <li><a href="#humans" data-subject="humans">Humans <span>17</span></a></li>
+      <li><a href="#mammals" data-subject="mammals">Mammals <span>8</span></a></li>
+      </ul>
+    </nav>
+    <div class="explore__results" aria-live="polite"></div>
+  </div>
+
+  <div class="explore-panel explore-map" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <p class="explore__hint">Click a pin to watch what was filmed there.
+      <span class="explore-map__tip--mouse">Click the map first to zoom with your scroll wheel.</span>
+      <span class="explore-map__tip--touch">Use two fingers to move and zoom the map.</span></p>
+    <div class="explore-map__frame">
+      <div class="explore-map__map" id="explore-map" role="region" aria-label="Map of Canada with pins for filming locations"></div>
+      <p class="explore-map__credit">Map data: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Map library: <a href="https://leafletjs.com/">Leaflet</a>.</p>
+      <section class="explore-places" aria-labelledby="places-heading">
+        <header class="shorts-section__head">
+          <h2 id="places-heading">Places</h2>
+          <p class="shorts-section__meta">28 places</p>
+        </header>
+        <ul class="place-list">
+      <li class="place">
+        <button class="place__name" type="button" data-pin="8"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Backus Woods</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/shorts/wkihLw92Q38" data-pin="8" data-item="0">Solving a Misnomer Mystery</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="20"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Bay of Fundy</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=Lf0yhKnEg-w" data-pin="20" data-item="0">The Intertidal</a> <span class="place__kind">Short · The East Coast · Part 2 of 9</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="3"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Beechwood Cemetery &amp; Vanier</button>
+        <ul class="place__items">
+          <li><a href="/episodes/wild-turkeys/" data-pin="3" data-item="0">Wild Turkeys of Ontario</a> <span class="place__kind">Episode</span></li>
+          <li><a href="https://www.youtube.com/shorts/3Ou4eRjiLgI" data-pin="3" data-item="1">Macoun Marsh</a> <span class="place__kind">Short</span></li>
+          <li><a href="/episodes/maple-syrup-is-antifreeze/" data-pin="3" data-item="2">Maple Syrup is Antifreeze</a> <span class="place__kind">Episode</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="16"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Burntcoat Head</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=rBhO6Imo1Cc" data-pin="16" data-item="0">The Bay Of Fundy’s Sculpted Sandstone</a> <span class="place__kind">Short · Reading Rocks · Part 3 of 7</span></li>
+          <li><a href="https://www.youtube.com/watch?v=xMfThDOWIyg" data-pin="16" data-item="1">Purple Worth More Than Gold</a> <span class="place__kind">Short · The East Coast · Part 3 of 9</span></li>
+          <li><a href="https://www.youtube.com/watch?v=f2HdPC5eQP8" data-pin="16" data-item="2">One Of The Rarest Canadian Animals Under Your Feet</a> <span class="place__kind">Short · The East Coast · Part 5 of 9</span></li>
+          <li><a href="https://www.youtube.com/watch?v=cxgHfh2LdZg" data-pin="16" data-item="3">Hermit Crabs And The Shell Game</a> <span class="place__kind">Short · The East Coast · Part 6 of 9</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="5"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Calgary</button>
+        <ul class="place__items">
+          <li><a href="/episodes/magpies-mines-and-the-loudest-animal-in-alberta/" data-pin="5" data-item="0">Magpies, Mines and the Loudest Animal in Alberta</a> <span class="place__kind">Episode</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="6"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Canmore</button>
+        <ul class="place__items">
+          <li><a href="/episodes/magpies-mines-and-the-loudest-animal-in-alberta/" data-pin="6" data-item="0">Magpies, Mines and the Loudest Animal in Alberta</a> <span class="place__kind">Episode</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="18"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Cape Breton Highlands</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=4SbsiI45rjY" data-pin="18" data-item="0">The Cape Breton Highlands</a> <span class="place__kind">Short · Reading Rocks · Part 5 of 7</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="14"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Chaudiere Falls</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=dCx7IQ3SrCA" data-pin="14" data-item="0">Chaudiere Falls</a> <span class="place__kind">Short · Reading Rocks · Part 1 of 7</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="4"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Dinosaur Provincial Park</button>
+        <ul class="place__items">
+          <li><a href="/episodes/albertas-badlands/" data-pin="4" data-item="0">Alberta's Badlands</a> <span class="place__kind">Episode</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="15"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Grand Falls</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=Fgk6z-CB10E" data-pin="15" data-item="0">Grand Falls</a> <span class="place__kind">Short · Reading Rocks · Part 2 of 7</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="26"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Grotto Creek Canyon</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=vdLJPyz2l5g" data-pin="26" data-item="0">The Impossible Pictographs of Grotto Creek Canyon</a> <span class="place__kind">Short · Alberta · Part 10 of 11</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="22"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Herring Cove</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=Rh2lgr6vONc" data-pin="22" data-item="0">An Ecosystem In A Pitcher</a> <span class="place__kind">Short · The East Coast · Part 9 of 9</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="13"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>High Park</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=eWDz5Jsrb4k" data-pin="13" data-item="0">Wood Duck Rescue</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="24"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Hogsback Falls</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=SkRItLLMLDU" data-pin="24" data-item="0">The Birth Of Hogsback Falls</a> <span class="place__kind">Short · The Rideau Canal · Part 4 of 13</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="0"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Humber River</button>
+        <ul class="place__items">
+          <li><a href="/episodes/the-ontario-salmon-run/" data-pin="0" data-item="0">The Ontario Salmon Run</a> <span class="place__kind">Episode</span></li>
+          <li><a href="https://www.youtube.com/watch?v=2OS3Hc_hQ44" data-pin="0" data-item="1">Zombie Fish</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="1"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Jack Pine Trail</button>
+        <ul class="place__items">
+          <li><a href="/episodes/chickadees-inflating-brains/" data-pin="1" data-item="0">Chickadees’ Inflating Brains</a> <span class="place__kind">Episode</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="19"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Joggins</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=I85FyGkDxTU" data-pin="19" data-item="0">The Secret Of Joggins</a> <span class="place__kind">Short · Reading Rocks · Part 6 of 7</span></li>
+          <li><a href="https://www.youtube.com/watch?v=wHUDC8JZCeE" data-pin="19" data-item="1">The Secret Of Joggins</a> <span class="place__kind">Short · Reading Rocks · Part 7 of 7</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="7"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Jones Falls</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/shorts/yk9Ic1vivyc" data-pin="7" data-item="0">Sunfish, Twofish, Eyespot, Whyspot?</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="2"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Leslie Street Spit</button>
+        <ul class="place__items">
+          <li><a href="/episodes/hunting-between-two-worlds/" data-pin="2" data-item="0">Hunting Between Two Worlds</a> <span class="place__kind">Episode</span></li>
+          <li><a href="https://www.youtube.com/watch?v=XR3mW4zxgqg" data-pin="2" data-item="1">Cowbird Hunt</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="21"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Martinique Beach</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=Hv2ZhQmS7_A" data-pin="21" data-item="0">Everything About A Sea Star Is Bizarre</a> <span class="place__kind">Short · The East Coast · Part 4 of 9</span></li>
+          <li><a href="https://www.youtube.com/watch?v=gnTLaVL4Pgc" data-pin="21" data-item="1">What Good Is An Eye Halfway Around Your Head?</a> <span class="place__kind">Short · The East Coast · Part 7 of 9</span></li>
+          <li><a href="https://www.youtube.com/watch?v=DLnDwiGmsmk" data-pin="21" data-item="2">The Chameleon Of The Maritimes</a> <span class="place__kind">Short · The East Coast · Part 8 of 9</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="9"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>New Brunswick</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/shorts/IjHY0nxuT34" data-pin="9" data-item="0">How New Brunswick Chose its Provincial Bird</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="17"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Peggy’s Cove</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=RjLx8N1vuAA" data-pin="17" data-item="0">The South Mountain Batholith</a> <span class="place__kind">Short · Reading Rocks · Part 4 of 7</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="11"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Pink Lake</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=z9rHOegoouI" data-pin="11" data-item="0">A One-In-A-Thousand Lake In Gatineau</a> <span class="place__kind">Short · Part 1 of 2</span></li>
+          <li><a href="https://www.youtube.com/watch?v=TA_dHQ8agwI" data-pin="11" data-item="1">The Bizarre Fish of Pink Lake</a> <span class="place__kind">Short · Part 2 of 2</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="27"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Point Pelee</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=X1z2UTIay5I" data-pin="27" data-item="0">The Origins of Point Pelee</a> <span class="place__kind">Short · Point Pelee · Part 1 of 5</span></li>
+          <li><a href="https://www.youtube.com/watch?v=B22ldJtJXD8" data-pin="27" data-item="1">Why Is Point Pelee So Famous?</a> <span class="place__kind">Short · Point Pelee · Part 2 of 5</span></li>
+          <li><a href="https://www.youtube.com/watch?v=XECtVxmxxNk" data-pin="27" data-item="2">A Brief History Of Birding</a> <span class="place__kind">Short · Point Pelee · Part 3 of 5</span></li>
+          <li><a href="https://www.youtube.com/watch?v=m9ZOG7sl1qI" data-pin="27" data-item="3">Birding 2.0</a> <span class="place__kind">Short · Point Pelee · Part 4 of 5</span></li>
+          <li><a href="https://www.youtube.com/watch?v=iKXntmyILr4" data-pin="27" data-item="4">Everything But The Birds</a> <span class="place__kind">Short · Point Pelee · Part 5 of 5</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="12"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Presqu’ile Provincial Park</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=5RCXuByK18g" data-pin="12" data-item="0">Horse Trees</a> <span class="place__kind">Short</span></li>
+          <li><a href="https://www.youtube.com/watch?v=CE7KEzC2NdE" data-pin="12" data-item="1">Presqu’ile Centenniel</a> <span class="place__kind">Short</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="23"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>The Rideau Canal</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=87NuXhg0D7Y" data-pin="23" data-item="0">Intro</a> <span class="place__kind">Short · The Rideau Canal · Part 1 of 13</span></li>
+          <li><a href="https://www.youtube.com/watch?v=GCGI3vJwHCA" data-pin="23" data-item="1">Malaria In Canada</a> <span class="place__kind">Short · The Rideau Canal · Part 2 of 13</span></li>
+          <li><a href="https://www.youtube.com/watch?v=sosEDiC7jcc" data-pin="23" data-item="2">Invaders</a> <span class="place__kind">Short · The Rideau Canal · Part 3 of 13</span></li>
+          <li><a href="https://www.youtube.com/watch?v=DkRQFIdwgTA" data-pin="23" data-item="3">Musseling In</a> <span class="place__kind">Short · The Rideau Canal · Part 5 of 13</span></li>
+          <li><a href="https://www.youtube.com/watch?v=6FR5dL0yqRY" data-pin="23" data-item="4">Mystery Snails</a> <span class="place__kind">Short · The Rideau Canal · Part 6 of 13</span></li>
+          <li><a href="https://www.youtube.com/watch?v=58XgDwMW1rA" data-pin="23" data-item="5">How The Rideau Got Its Name(S)</a> <span class="place__kind">Short · The Rideau Canal · Part 13 of 13</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="10"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Toronto</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=sDzerba7YV8" data-pin="10" data-item="0">“Black Squirrels” Don’t Exist</a> <span class="place__kind">Short · Part 1 of 2</span></li>
+          <li><a href="https://www.youtube.com/watch?v=gs0SYeJaHdI" data-pin="10" data-item="1">Why Are There So Many Black Squirrels In Toronto?</a> <span class="place__kind">Short · Part 2 of 2</span></li>
+        </ul>
+      </li>
+      <li class="place">
+        <button class="place__name" type="button" data-pin="25"><svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>Wag’s Lodge</button>
+        <ul class="place__items">
+          <li><a href="https://www.youtube.com/watch?v=DM9ZOEnq75w" data-pin="25" data-item="0">Wag’s Lodge</a> <span class="place__kind">Short · The Rideau Canal · Part 8 of 13</span></li>
+        </ul>
+      </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog class="short-player map-player" aria-labelledby="map-player-title">
+  <div class="map-player__view"></div>
+  <button class="short-player__close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</dialog>
+<script src="/assets/vendor/leaflet/leaflet.js"></script>
+<script src="/assets/js/explore.js"></script>
+
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__contact">
+      <a href="mailto:canadianimals@gmail.com">Contact</a>
+    </p>
+
+    <ul class="social" aria-label="Canadianimals on social media">
+      <li>
+        <a href="https://www.youtube.com/channel/UCL41B7UyXcN78WXp2Jw5oZg" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.patreon.com/canadianimals" aria-label="Patreon">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.tiktok.com/@canadianimals" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-fill"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/canadianimals/" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-stroke"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const toggle = document.querySelector('.site-header__menu-toggle');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    document.body.classList.toggle('nav-open', !open);
+  });
+
+  // Links to other sites (Patreon, YouTube, Instagram…) open in a new tab
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (link && /^https?:$/.test(link.protocol) && link.host !== location.host) {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    }
+  }, true);
+</script>
+</body>
+</html>

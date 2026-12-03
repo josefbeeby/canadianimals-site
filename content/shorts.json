@@ -4,7 +4,8 @@
     "'series' are shown in this order, parts sorted by 'part'. Text fields use the same simple Markdown as episode files.",
     "New YouTube Shorts are added here automatically by scripts/update_youtube.py.",
     "To keep a short off the site, add its 'key' to 'hidden' (don't delete it, or it will be added again).",
-    "Add \"episode\": \"<episode slug>\" to a short to also show it in that episode's notes."
+    "Add \"episode\": \"<episode slug>\" to a short to also show it in that episode's notes.",
+    "'two_parters' lists one-offs that are a pair, by their keys, part 1 first; the Explore page links each to the other."
   ],
   "shorts": [
     {
@@ -1095,5 +1096,19 @@
       ]
     }
   ],
-  "hidden": []
+  "hidden": [],
+  "two_parters": [
+    [
+      "CrDxMokgmyb",
+      "CrRs45hgImA"
+    ],
+    [
+      "Csr3eC_vZ7M",
+      "Cs9499IvDYh"
+    ],
+    [
+      "DIXDLLfJiuR",
+      "DI4Z1SCpW0j"
+    ]
+  ]
 }

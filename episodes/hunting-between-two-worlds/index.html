@@ -12,14 +12,6 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <!-- share:start -->
-  <meta property="og:site_name" content="Canadianimals">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://new.canadianimals.com/episodes/hunting-between-two-worlds/">
-  <meta property="og:title" content="Hunting Between Two Worlds">
-  <meta property="og:description" content="As wildlife across Canada fights a season of scarcity, a select few have access to a secret oasis - hidden beneath the ice is a veritable smorgasbord... if you can reach it, and if you can see it.">
-  <meta property="og:image" content="https://new.canadianimals.com/assets/img/youtube/iSs9MM1uanU.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://new.canadianimals.com/episodes/hunting-between-two-worlds/">
   <!-- share:end -->
 </head>
 <body>
@@ -42,6 +34,7 @@
         <li><a href="/episodes/" aria-current="page">Episodes</a></li>
         <li><a href="/shorts/">Shorts</a></li>
         <li><a href="/about/">About</a></li>
+        <li><a href="/explore/">Explore</a></li>
         <li><a href="/behind-the-scenes/">Behind The Scenes</a></li>
       </ul>
     </nav>
@@ -248,7 +241,10 @@
   <div class="short-player__inner">
     <div class="short-player__video"></div>
     <div class="short-player__info">
-      <p class="short-player__group"></p>
+      <div class="short-player__head">
+        <p class="short-player__group"></p>
+        <a class="short-player__next" href="#" data-short="">Next in series <span aria-hidden="true">&rarr;</span></a>
+      </div>
       <h2 class="short-player__title" id="short-player-title"></h2>
       <div class="short-player__caption"></div>
       <div class="short-player__notes"></div>
@@ -264,7 +260,7 @@
 
 <script>
 (() => {
-  const dialog = document.querySelector('.short-player');
+  const dialog = document.querySelector('.short-player:not(.map-player)');
   const $ = s => dialog.querySelector(s);
   let text = null;
 
@@ -281,6 +277,9 @@
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
     $('.short-player__group').textContent = s.group || '';
+    const next = $('.short-player__next'), after = s.next && text[s.next];
+    next.hidden = !after;
+    if (after) { next.dataset.short = s.next; next.href = after.url; }
     $('.short-player__title').textContent = s.title;
     $('.short-player__caption').innerHTML = s.caption || '';
     $('.short-player__notes').innerHTML = s.notes ? '<h3>Notes</h3>' + s.notes : '';
@@ -294,7 +293,7 @@
     link.href = s.url;
     link.textContent = s.platform === 'youtube' ? 'Watch on YouTube →' : 'View on Instagram →';
     $('.short-player__info').scrollTop = 0;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();   // "Next in series" loads into the open pop-up
   }
 
   function close() { dialog.close(); }
@@ -302,11 +301,13 @@
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   $('.short-player__close').addEventListener('click', close);
 
-  document.querySelectorAll('[data-short]').forEach(a => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
+  // one listener for the whole page, so cards added later (Explore page) work too
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-short]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
     e.preventDefault();
     open(a.dataset.short, a.href);
-  }));
+  });
 })();
 </script>
 

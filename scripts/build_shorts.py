@@ -4,6 +4,10 @@
 - "series" are shown below it, in the order they appear in the file,
   each with its parts in order.
 - Any key listed in "hidden" is left off the page.
+- "two_parters" pairs up one-offs that are part 1 and part 2 of a story.
+- Parts of a series or two-parter are labelled "Part 2 of 5" above their
+  titles, so any "Part 2 of 5" in the title itself is dropped on the site
+  (content/shorts.json keeps the full title).
 - A short with "episode": "<episode slug>" is also shown in that episode's
   notes, and its pop-up links back to the episode. (build_episodes.py
   reads this too, so rebuild both after changing it.)
@@ -18,6 +22,7 @@ Uses only the Python standard library.
 """
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,15 +44,36 @@ def episode_titles():
     return {f.stem: read_episode(f)["title"] for f in EPISODES.glob("*.md")}
 
 
+# "Part 1 of 2" at the end of a title: " - Part 1 of 2", " (Part 1 of 2)", " Part 1"
+PART_IN_TITLE = re.compile(r"[\s:\u2013\u2014-]*\(?\s*\bpart\s+\d+(?:\s+of\s+\d+)?\s*\)?\s*$", re.I)
+
+
+def mark_part(item, n, of, **more):
+    """Label a short as part n of a series or two-parter, and drop the part from its title."""
+    item["full_title"] = item["title"]
+    item["title"] = PART_IN_TITLE.sub("", item["title"]) or item["title"]
+    item["part_info"] = {"n": n, "of": of, **more}
+    item["part_label"] = f"Part {n} of {of}"
+    item["series_label"] = f'{more["series"]} · Part {n} of {of}' if "series" in more else item["part_label"]
+
+
 def load():
-    """The visible shorts (newest first) and series (parts in order)."""
+    """The visible shorts (newest first) and series (parts in order).
+    Parts get "part_info", "part_label" and "series_label" (see mark_part)."""
     data = json.loads(CONTENT.read_text())
     hidden = set(data.get("hidden", []))
-    shorts = sorted((s for s in data["shorts"] if s["key"] not in hidden),
+    shorts = sorted(({**s} for s in data["shorts"] if s["key"] not in hidden),
                     key=lambda s: s.get("date", ""), reverse=True)
+    by_key = {s["key"]: s for s in shorts}
+    for pair in data.get("two_parters", []):
+        if all(k in by_key for k in pair):
+            for n, k in enumerate(pair, 1):
+                mark_part(by_key[k], n, len(pair), others=[x for x in pair if x != k])
     series = []
     for sr in data["series"]:
-        items = sorted((i for i in sr["items"] if i["key"] not in hidden), key=lambda i: i.get("part", 0))
+        items = sorted(({**i} for i in sr["items"] if i["key"] not in hidden), key=lambda i: i.get("part", 0))
+        for n, i in enumerate(items, 1):
+            mark_part(i, n, len(items), series=sr["name"], link=f'/shorts/#{sr["slug"]}')
         if items:
             series.append({**sr, "items": items})
     return shorts, series, hidden
@@ -56,16 +82,28 @@ def load():
 def write_text(shorts, series):
     """Save the pop-up text for every visible short to data/shorts-text.json."""
     titles = episode_titles()
-    texts = {s["key"]: text_entry(s, "Short", titles) for s in shorts}
+    texts = {s["key"]: text_entry(s, f'Short · {s["part_label"]}' if "part_label" in s else "Short", titles)
+             for s in shorts}
     for sr in series:
         for i in sr["items"]:
-            texts[i["key"]] = text_entry(i, f'{sr["name"]} · Part {i["part"]}', titles)
+            texts[i["key"]] = text_entry(i, i["series_label"], titles)
+    # parts know which part comes next, for the pop-up's "Next in series" link
+    for s in shorts:
+        info = s.get("part_info")
+        if info and info["n"] < info["of"]:
+            texts[s["key"]]["next"] = info["others"][0]
+    for sr in series:
+        for a, b in zip(sr["items"], sr["items"][1:]):
+            texts[a["key"]]["next"] = b["key"]
     TEXT.parent.mkdir(parents=True, exist_ok=True)
     TEXT.write_text(json.dumps(texts, ensure_ascii=False))
 
 
-def card(item, show_part=False):
-    part = f'<span class="short-card__part">Part {item["part"]}</span>' if show_part and item.get("part") else ""
+def card(item, in_series=False):
+    """A short's card. Parts are labelled "Part 2 of 5", with the series name
+    too unless the card is already under the series' heading."""
+    label = item.get("part_label" if in_series else "series_label")
+    part = f'<span class="short-card__part">{html.escape(label, quote=False)}</span>' if label else ""
     return f"""        <li class="short-card">
           <a href="{esc(item['url'])}" data-short="{esc(item['key'])}">
             <div class="short-card__thumb">
@@ -77,8 +115,8 @@ def card(item, show_part=False):
         </li>"""
 
 
-def section(sid, name, intro, items, show_part):
-    meta = f'{len(items)} {"parts" if show_part else "shorts"}'
+def section(sid, name, intro, items, in_series):
+    meta = f'{len(items)} {"parts" if in_series else "shorts"}'
     blurb = f"\n      <p class=\"shorts-section__blurb\">{html.escape(intro, quote=False)}</p>" if intro else ""
     return f"""  <section class="shorts-section" id="{sid}" aria-labelledby="{sid}-heading">
     <header class="shorts-section__head">
@@ -86,7 +124,7 @@ def section(sid, name, intro, items, show_part):
       <p class="shorts-section__meta">{meta}</p>{blurb}
     </header>
     <ul class="short-grid">
-{chr(10).join(card(i, show_part) for i in items)}
+{chr(10).join(card(i, in_series) for i in items)}
     </ul>
   </section>"""
 
@@ -97,6 +135,8 @@ def text_entry(item, group, episode_titles):
     slug = item.get("episode")
     if slug in episode_titles:
         entry["episode"] = {"title": episode_titles[slug], "url": f"/episodes/{slug}/"}
+    if item.get("part_info"):
+        entry["part"] = item["part_info"]
     for field in ("caption", "notes", "transcript"):
         if item.get(field):
             entry[field] = markdown(item[field], 0)
@@ -108,7 +148,10 @@ PLAYER = """
   <div class="short-player__inner">
     <div class="short-player__video"></div>
     <div class="short-player__info">
-      <p class="short-player__group"></p>
+      <div class="short-player__head">
+        <p class="short-player__group"></p>
+        <a class="short-player__next" href="#" data-short="">Next in series <span aria-hidden="true">&rarr;</span></a>
+      </div>
       <h2 class="short-player__title" id="short-player-title"></h2>
       <div class="short-player__caption"></div>
       <div class="short-player__notes"></div>
@@ -124,7 +167,7 @@ PLAYER = """
 
 <script>
 (() => {
-  const dialog = document.querySelector('.short-player');
+  const dialog = document.querySelector('.short-player:not(.map-player)');
   const $ = s => dialog.querySelector(s);
   let text = null;
 
@@ -141,6 +184,9 @@ PLAYER = """
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
     $('.short-player__group').textContent = s.group || '';
+    const next = $('.short-player__next'), after = s.next && text[s.next];
+    next.hidden = !after;
+    if (after) { next.dataset.short = s.next; next.href = after.url; }
     $('.short-player__title').textContent = s.title;
     $('.short-player__caption').innerHTML = s.caption || '';
     $('.short-player__notes').innerHTML = s.notes ? '<h3>Notes</h3>' + s.notes : '';
@@ -154,7 +200,7 @@ PLAYER = """
     link.href = s.url;
     link.textContent = s.platform === 'youtube' ? 'Watch on YouTube →' : 'View on Instagram →';
     $('.short-player__info').scrollTop = 0;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();   // "Next in series" loads into the open pop-up
   }
 
   function close() { dialog.close(); }
@@ -162,11 +208,13 @@ PLAYER = """
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   $('.short-player__close').addEventListener('click', close);
 
-  document.querySelectorAll('[data-short]').forEach(a => a.addEventListener('click', e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
+  // one listener for the whole page, so cards added later (Explore page) work too
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-short]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
     e.preventDefault();
     open(a.dataset.short, a.href);
-  }));
+  });
 })();
 </script>
 """
