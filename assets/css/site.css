@@ -927,6 +927,8 @@ a:hover { color: var(--red-dark); }
   margin: 0 2.5rem 0.2rem 0;   /* clear of the close button */
 }
 .short-player__head .short-player__group { margin: 0; }
+.short-player__steps { display: inline-flex; gap: 1.25rem; }
+.short-player__prev,
 .short-player__next {
   padding: 0;
   border: 0;
@@ -942,8 +944,11 @@ a:hover { color: var(--red-dark); }
   white-space: nowrap;
   cursor: pointer;
 }
+.short-player__prev span,
 .short-player__next span { display: inline-block; transition: transform 0.2s; }
+.short-player__prev:hover span { transform: translateX(-3px); }
 .short-player__next:hover span { transform: translateX(3px); }
+.short-player__prev[hidden],
 .short-player__next[hidden] { display: none; }
 .short-player__group {
   margin: 0 0 0.2rem;
@@ -1213,7 +1218,7 @@ a:hover { color: var(--red-dark); }
 .place { padding: 0.9rem 1.1rem 1rem; border-radius: 4px; background: #ebe8e8; }
 .place__name {
   display: flex;
-  align-items: center;
+  align-items: flex-start;   /* the pin sits beside the name, above the province */
   gap: 0.5rem;
   margin: 0 0 0.5rem;
   padding: 0;
@@ -1228,6 +1233,17 @@ a:hover { color: var(--red-dark); }
   cursor: pointer;
 }
 .place__pin { flex: none; width: 16px; height: 22px; fill: var(--ink); }
+.place__name > span { display: flex; flex-direction: column; text-align: left; }
+.place__province {                 /* the province, in small red type under the name */
+  margin-top: 0.15rem;
+  font-family: var(--font-body, inherit);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--red);
+}
 .place__pin circle { fill: #ebe8e8; }
 .place__name:hover, .place__name:focus-visible { color: var(--red); }
 .place__name:hover .place__pin, .place__name:focus-visible .place__pin { fill: var(--red); }

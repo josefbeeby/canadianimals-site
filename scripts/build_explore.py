@@ -148,6 +148,44 @@ def post_details(pid, cache):
     return post, None
 
 
+def province_finder():
+    """A function giving the province or territory a latitude/longitude is in
+    (or nearest to, for a pin just offshore), from data/provinces.json."""
+    from make_map import project
+    path = ROOT / "data" / "provinces.json"
+    if not path.exists():
+        return lambda lat, lng: ""
+    shapes = json.loads(path.read_text())["provinces"]
+    names = {"Québec": "Quebec"}
+
+    def outlines(name):   # each shape's outer edge, in km
+        for poly in shapes[name]:
+            yield [(poly[0][i] / 10, poly[0][i + 1] / 10) for i in range(0, len(poly[0]), 2)]
+
+    def inside(pt, ring):
+        x, y, hit = *pt, False
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                hit = not hit
+        return hit
+
+    def gap(pt, ring):
+        best = float("inf")
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            dx, dy = x2 - x1, y2 - y1
+            t = max(0, min(1, ((pt[0] - x1) * dx + (pt[1] - y1) * dy) / (dx * dx + dy * dy or 1)))
+            best = min(best, ((pt[0] - x1 - t * dx) ** 2 + (pt[1] - y1 - t * dy) ** 2) ** 0.5)
+        return best
+
+    def find(lat, lng):
+        pt = project(lng, lat)
+        hit = next((n for n in shapes if any(inside(pt, r) for r in outlines(n))), None)
+        if not hit:   # just offshore: the nearest one
+            hit = min(shapes, key=lambda n: min(gap(pt, r) for r in outlines(n)))
+        return names.get(hit, hit)
+    return find
+
+
 def slugify(name):
     return norm(name).replace(" ", "-")
 
@@ -195,6 +233,7 @@ def main():
     for k in list(used_shorts):
         used_shorts.update(shorts[k].get("part_info", {}).get("others", []))
 
+    province_of = province_finder()
     pins = []
     for heading, items in read_list(PINS) if PINS.exists() else []:
         name, _, where = heading.partition("|")
@@ -216,7 +255,7 @@ def main():
         for k, i in found:
             (used_eps if k == "episode" else used_shorts).add(i)
         if found:
-            pins.append({"name": name.strip(), "lat": lat, "lng": lng,
+            pins.append({"name": name.strip(), "lat": lat, "lng": lng, "province": province_of(lat, lng),
                          "items": [{"type": k, "id": i} for k, i in found]})
 
     data = {
@@ -248,8 +287,10 @@ def main():
                 title, href, kind = sh["title"], sh["url"], f'Short · {sh["series_label"]}' if "series_label" in sh else "Short"
             rows.append(f'          <li><a href="{html.escape(href)}" data-pin="{i}" data-item="{j}">'
                         f'{html.escape(title, quote=False)}</a> <span class="place__kind">{kind}</span></li>')
+        province = (f'<span class="place__province">{html.escape(pin["province"], quote=False)}</span>'
+                    if pin["province"] and pin["province"] != pin["name"] else "")
         place_items.append(f"""      <li class="place">
-        <button class="place__name" type="button" data-pin="{i}">{pin_svg}{html.escape(pin["name"], quote=False)}</button>
+        <button class="place__name" type="button" data-pin="{i}">{pin_svg}<span>{html.escape(pin["name"], quote=False)}{province}</span></button>
         <ul class="place__items">
 {chr(10).join(rows)}
         </ul>

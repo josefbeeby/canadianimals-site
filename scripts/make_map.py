@@ -9,6 +9,7 @@ area or layers). Pins are not part of it: they live in content/map.md.
    https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
    into one folder:
      ne_10m_admin_0_countries.geojson
+     ne_10m_admin_1_states_provinces.geojson
      ne_10m_admin_1_states_provinces_lines.geojson
      ne_10m_lakes.geojson
      ne_10m_lakes_north_america.geojson
@@ -29,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets" / "data" / "canada-map.json"           # loaded with the page
 DETAIL = ROOT / "assets" / "data" / "canada-map-detail.json"  # loaded once someone zooms in
+PROVINCES = ROOT / "data" / "provinces.json"   # rough outlines, so build_explore.py can name a pin's province
 
 # area kept (longitude, latitude): all of Canada, the mainland US and Alaska,
 # and Greenland; anything outside (like Hawaii) is left off
@@ -215,6 +217,13 @@ def main():
     }
     detail = {"lakes": {z: data["lakes"].pop(z) for z in ("5", "7")},
               "rivers": {z: data["rivers"].pop(z) for z in ("5", "7")}}
+    provinces = {}
+    for f in load(folder, "ne_10m_admin_1_states_provinces"):
+        if f["properties"].get("adm0_a3") == "CAN":
+            provinces[f["properties"]["name"]] = shape_layer([f], 1.0, 1)
+    PROVINCES.write_text(json.dumps({"note": "Made by scripts/make_map.py from Natural Earth (public domain). "
+                                             "Same units and projection as the map.",
+                                     "provinces": provinces}, separators=(",", ":")))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(",", ":")))
     DETAIL.write_text(json.dumps(detail, separators=(",", ":")))

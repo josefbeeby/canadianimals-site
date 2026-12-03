@@ -281,7 +281,13 @@
   });
 
   function marker(ll, icon, label, onClick, tooltip) {
-    const m = L.marker(ll, { icon, keyboard: true, riseOnHover: true }).on('click', onClick);
+    // clicking opens a pop-up, so the mouse never "leaves" the pin: put it back to rest first
+    // (label hidden, no longer raised above the others)
+    const m = L.marker(ll, { icon, keyboard: true, riseOnHover: true })
+      .on('click', e => {
+        onClick(e);
+        setTimeout(() => { m.fire('mouseout'); m.closeTooltip(); });   // after Leaflet reopens the label on click
+      });
     m.on('add', () => { const e = m.getElement(); e.setAttribute('aria-label', label); e.setAttribute('role', 'button'); });
     if (tooltip) m.bindTooltip(tooltip, { direction: 'top', offset: [0, -38] });
     return m;
@@ -394,16 +400,18 @@
       shortText = shortText || await (await fetch('/data/shorts-text.json', { cache: 'no-cache' })).json();
     } catch (e) { shortText = {}; }
     const s = shortText[item.id] || { ...d.shorts[item.id], group: 'Short' };
-    const next = s.next && shortText[s.next]
-      ? `<button class="short-player__next" type="button" data-short-part="${esc(s.next)}">Next in series
-          <span aria-hidden="true">&rarr;</span></button>` : '';
+    const step = (key, html) => key && shortText[key]
+      ? `<button class="short-player__${html[0]}" type="button" data-short-part="${esc(key)}">${html[1]}</button>` : '';
+    const steps = s.prev || s.next ? `<span class="short-player__steps">${
+      step(s.prev, ['prev', '<span aria-hidden="true">&larr;</span> Prev in series'])}${
+      step(s.next, ['next', 'Next in series <span aria-hidden="true">&rarr;</span>'])}</span>` : '';
     const src = s.platform === 'youtube'
       ? `https://www.youtube-nocookie.com/embed/${esc(s.video)}?autoplay=1&rel=0`
       : `https://www.instagram.com/p/${esc(s.video)}/embed/`;
     setView('short', `<div class="short-player__inner">
         <div class="short-player__video is-${esc(s.platform)}"><iframe src="${src}" title="${esc(s.title)}" allow="${allow}" allowfullscreen></iframe></div>
         <div class="short-player__info">${back}
-          <div class="short-player__head"><p class="short-player__group">${esc(s.group)}</p>${next}</div>
+          <div class="short-player__head"><p class="short-player__group">${esc(s.group)}</p>${steps}</div>
           <h2 class="short-player__title" id="map-player-title">${esc(s.title)}</h2>
           <div class="short-player__caption">${s.caption || ''}</div>
           ${s.notes ? `<div class="short-player__notes"><h3>Notes</h3>${s.notes}</div>` : ''}

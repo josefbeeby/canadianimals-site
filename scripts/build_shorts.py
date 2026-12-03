@@ -87,14 +87,20 @@ def write_text(shorts, series):
     for sr in series:
         for i in sr["items"]:
             texts[i["key"]] = text_entry(i, i["series_label"], titles)
-    # parts know which part comes next, for the pop-up's "Next in series" link
+    # parts know the part before and after, for the pop-up's "Prev/Next in series" links
     for s in shorts:
         info = s.get("part_info")
-        if info and info["n"] < info["of"]:
-            texts[s["key"]]["next"] = info["others"][0]
+        if info:
+            pair = sorted([s["key"], *info["others"]], key=lambda k: texts[k]["part"]["n"])
+            n = info["n"] - 1
+            if n > 0:
+                texts[s["key"]]["prev"] = pair[n - 1]
+            if n + 1 < len(pair):
+                texts[s["key"]]["next"] = pair[n + 1]
     for sr in series:
         for a, b in zip(sr["items"], sr["items"][1:]):
             texts[a["key"]]["next"] = b["key"]
+            texts[b["key"]]["prev"] = a["key"]
     TEXT.parent.mkdir(parents=True, exist_ok=True)
     TEXT.write_text(json.dumps(texts, ensure_ascii=False))
 
@@ -150,7 +156,10 @@ PLAYER = """
     <div class="short-player__info">
       <div class="short-player__head">
         <p class="short-player__group"></p>
-        <a class="short-player__next" href="#" data-short="">Next in series <span aria-hidden="true">&rarr;</span></a>
+        <span class="short-player__steps">
+          <a class="short-player__prev" href="#" data-short=""><span aria-hidden="true">&larr;</span> Prev in series</a>
+          <a class="short-player__next" href="#" data-short="">Next in series <span aria-hidden="true">&rarr;</span></a>
+        </span>
       </div>
       <h2 class="short-player__title" id="short-player-title"></h2>
       <div class="short-player__caption"></div>
@@ -184,9 +193,11 @@ PLAYER = """
     video.className = 'short-player__video is-' + s.platform;
     video.innerHTML = `<iframe src="${src}" title="${s.title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
     $('.short-player__group').textContent = s.group || '';
-    const next = $('.short-player__next'), after = s.next && text[s.next];
-    next.hidden = !after;
-    if (after) { next.dataset.short = s.next; next.href = after.url; }
+    for (const [cls, key] of [['.short-player__prev', s.prev], ['.short-player__next', s.next]]) {
+      const a = $(cls), to = key && text[key];
+      a.hidden = !to;
+      if (to) { a.dataset.short = key; a.href = to.url; }
+    }
     $('.short-player__title').textContent = s.title;
     $('.short-player__caption').innerHTML = s.caption || '';
     $('.short-player__notes').innerHTML = s.notes ? '<h3>Notes</h3>' + s.notes : '';
