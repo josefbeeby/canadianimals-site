@@ -273,11 +273,11 @@ def main():
     DATA.parent.mkdir(parents=True, exist_ok=True)
     DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
-    # the list of places under the map, A to Z (data-pin is the pin's place in data/explore.json)
+    # the list of places under the map, west to east (data-pin is the pin's place in data/explore.json)
     pin_svg = ('<svg class="place__pin" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38.5S27.5 24.5 27.5 14.5'
                'a12.5 12.5 0 0 0-25 0C2.5 24.5 15 38.5 15 38.5z"/><circle cx="15" cy="14.5" r="4.8"/></svg>')
     place_items = []
-    for i, pin in sorted(enumerate(pins), key=lambda x: norm(x[1]["name"])):
+    for i, pin in sorted(enumerate(pins), key=lambda x: x[1]["lng"]):
         rows = []
         for j, it in enumerate(pin["items"]):
             if it["type"] == "episode":
