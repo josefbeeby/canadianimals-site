@@ -47,6 +47,7 @@
 - Malaria In Canada
 - Alien Nymphs and Larva Bling
 - Fixing A 425-Million-Year-Old Misnomer
+- Arachnid Acne
 
 ## Birds
 - Magpies, Mines and the Loudest Animal in Alberta
