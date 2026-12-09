@@ -1,4 +1,4 @@
-// The Explore page: browse by subject, and the map of filming locations.
+// The Explore page: the map of filming locations (shown first), and browse by subject.
 // Content comes from data/explore.json (built by scripts/build_explore.py),
 // the map from assets/data/canada-map.json (made by scripts/make_map.py).
 (() => {
@@ -122,7 +122,7 @@
   });
 
   // ---------- Browse / Map tabs ----------
-  // The address says what's showing: /explore/ or /explore/#birds (Browse), /explore/#map (Map).
+  // The address says what's showing: /explore/ (Map; old #map links too) or /explore/#birds (Browse).
 
   const tabs = [...document.querySelectorAll('.explore-tabs__tab')];
   function showTab(name) {
@@ -136,7 +136,7 @@
   }
   function route() {
     const hash = location.hash.slice(1);
-    if (hash === 'map') { showTab('map'); return; }
+    if (!hash || hash === 'map') { showTab('map'); return; }
     showTab('browse');
     showSubject(hash || (chips[0] && chips[0].dataset.subject));   // the first subject until one is picked
   }
@@ -144,7 +144,7 @@
     tab.addEventListener('click', () => {
       const name = tab.id.slice(4);
       if (tab.getAttribute('aria-selected') === 'true') return;
-      history.pushState(null, '', name === 'map' ? '#map' : (shown ? '#' + shown : location.pathname));
+      history.pushState(null, '', name === 'map' ? location.pathname : '#' + (shown || (chips[0] && chips[0].dataset.subject)));
       route();
     });
     tab.addEventListener('keydown', e => {                    // arrow keys move between tabs

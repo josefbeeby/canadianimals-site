@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explore — Canadianimals</title>
-  <meta name="description" content="Browse Canadianimals episodes and Shorts by subject, or find them on a map of where they were filmed.">
+  <meta name="description" content="Find Canadianimals episodes and Shorts on a map of where they were filmed, or browse them by subject.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://new.canadianimals.com/explore/">
   <meta property="og:title" content="Explore">
-  <meta property="og:description" content="Browse Canadianimals episodes and Shorts by subject, or find them on a map of where they were filmed.">
+  <meta property="og:description" content="Find Canadianimals episodes and Shorts on a map of where they were filmed, or browse them by subject.">
   <meta property="og:image" content="https://new.canadianimals.com/assets/img/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://new.canadianimals.com/explore/">
@@ -77,11 +77,11 @@
 <main class="explore">
   <h1 class="band">Explore</h1>
   <div class="explore-tabs" role="tablist" aria-label="Ways to explore">
-    <button class="explore-tabs__tab" type="button" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="true">Browse</button>
-    <button class="explore-tabs__tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true">Map</button>
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="false" tabindex="-1">Browse</button>
   </div>
 
-  <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse">
+  <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
     <nav class="shorts-nav explore-nav" aria-label="Subjects">
       <ul>
         <li class="shorts-nav__label">Subjects</li>
@@ -99,7 +99,7 @@
     <div class="explore__results" aria-live="polite"></div>
   </div>
 
-  <div class="explore-panel explore-map" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+  <div class="explore-panel explore-map" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
     <p class="explore__hint">Click a pin to watch what was filmed there.
       <span class="explore-map__tip--mouse">Click the map first to zoom with your scroll wheel.</span>
       <span class="explore-map__tip--touch">Use two fingers to move and zoom the map.</span></p>
@@ -321,7 +321,8 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p class="site-footer__contact">
-      <a href="mailto:canadianimals@gmail.com">Contact</a>
+      <span class="site-footer__label">Email me:</span>
+      <a href="mailto:canadianimals@gmail.com">canadianimals@gmail.com</a>
     </p>
 
     <ul class="social" aria-label="Canadianimals on social media">

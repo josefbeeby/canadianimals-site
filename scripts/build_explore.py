@@ -1,5 +1,5 @@
-"""Build the Explore page (/explore/): browse by subject, and a map of where
-things were filmed.
+"""Build the Explore page (/explore/): a map of where things were filmed
+(shown first), and browse by subject.
 
 - Subjects come from content/explore.md, pins from content/map.md. Both list
   episodes and Shorts by their titles on the site; see the notes at the top
@@ -305,18 +305,18 @@ def main():
     head = head.replace('<a href="/explore/">', '<a href="/explore/" aria-current="page">', 1)
     head = head.replace("<title>Canadianimals</title>", "<title>Explore — Canadianimals</title>")
     head = re.sub(r'<meta name="description" content="[^"]*">',
-                  '<meta name="description" content="Browse Canadianimals episodes and Shorts by subject, '
-                  'or find them on a map of where they were filmed.">', head)
+                  '<meta name="description" content="Find Canadianimals episodes and Shorts on a map of where they were filmed, '
+                  'or browse them by subject.">', head)
     head = head.replace("</head>", '  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">\n</head>', 1)
 
     main_html = f"""<main class="explore">
   <h1 class="band">Explore</h1>
   <div class="explore-tabs" role="tablist" aria-label="Ways to explore">
-    <button class="explore-tabs__tab" type="button" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="true">Browse</button>
-    <button class="explore-tabs__tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1">Map</button>
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="true">Map</button>
+    <button class="explore-tabs__tab" type="button" role="tab" id="tab-browse" aria-controls="panel-browse" aria-selected="false" tabindex="-1">Browse</button>
   </div>
 
-  <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse">
+  <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
     <nav class="shorts-nav explore-nav" aria-label="Subjects">
       <ul>
         <li class="shorts-nav__label">Subjects</li>
@@ -326,7 +326,7 @@ def main():
     <div class="explore__results" aria-live="polite"></div>
   </div>
 
-  <div class="explore-panel explore-map" id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+  <div class="explore-panel explore-map" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
     <p class="explore__hint">Click a pin to watch what was filmed there.
       <span class="explore-map__tip--mouse">Click the map first to zoom with your scroll wheel.</span>
       <span class="explore-map__tip--touch">Use two fingers to move and zoom the map.</span></p>

@@ -536,15 +536,22 @@ a:hover { color: var(--red-dark); }
   padding: 1.6rem var(--gutter);
 }
 
-.site-footer__contact { margin: 0; }
-
-.site-footer__contact a {
-  color: var(--white);
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.4em;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 1.6rem;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+
+/* the address looks like the label; a line appears under it on hover */
+.site-footer__contact a {
+  color: var(--white);
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
