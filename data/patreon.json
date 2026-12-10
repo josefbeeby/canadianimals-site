@@ -1,5 +1,15 @@
 [
   {
+    "id": "177628509",
+    "title": "High Park Squirrel Density",
+    "published": "2026-12-09T14:00:12.000+00:00",
+    "url": "https://www.patreon.com/canadianimals/posts/high-park-177628509",
+    "type": "text_only",
+    "public": true,
+    "preview": "Another morning at a local park, taking advantage before the weather was set to turn in the afternoon, for some squirrel shots and another R&D test of a shoot planning system. No red tailed hawk swooped in to make things more interesting…",
+    "image": "/assets/img/patreon/177628509.jpg"
+  },
+  {
     "id": "177247765",
     "title": "Squirrels and the shorts-to-episode pipeline",
     "published": "2026-12-04T15:27:52.000+00:00",
@@ -109,9 +119,7 @@
     "published": "2026-08-10T12:26:32.000+00:00",
     "url": "https://www.patreon.com/canadianimals/posts/solving-misnomer-166279064",
     "type": "video_embed",
-    "public": true,
-    "preview": "A spontaneous stroll in the woods leads to a little fact-checking mystery.",
-    "image": "/assets/img/patreon/166279064.jpg"
+    "public": true
   },
   {
     "id": "165286317",
