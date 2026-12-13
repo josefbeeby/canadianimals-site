@@ -561,6 +561,71 @@ a:hover { color: var(--red-dark); }
   .site-footer__inner { flex-direction: column; text-align: center; gap: 1.1rem; }
 }
 
+/* ---------- "Contact me" pop-up ---------- */
+
+.contact {
+  width: min(520px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.75rem 1.75rem 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.contact::backdrop { background: rgba(10, 10, 10, 0.75); }
+
+.contact__title {
+  margin: 0 3rem 1.1rem 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.contact__form { display: grid; gap: 0.9rem; }
+.contact__form[hidden] { display: none; }
+.contact__form label { display: grid; gap: 0.3rem; font-weight: 500; font-size: 0.9rem; }
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #c9c4c4;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.contact__form textarea { resize: vertical; min-height: 8rem; }
+.contact__form input:focus,
+.contact__form textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+/* the video pop-ups pin their close button to the screen corner on phones; this one stays on the pop-up */
+.contact .contact__close { position: absolute; top: 0.75rem; right: 0.75rem; }
+.contact__trap { position: absolute; left: -9999px; }   /* hidden from people; bots that tick it are ignored */
+
+.contact__send {
+  justify-self: start;
+  padding: 0.55rem 1.6rem 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--red);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.contact__send:hover { background: var(--red-dark); }
+.contact__send:disabled { opacity: 0.6; cursor: wait; }
+
+.contact__status { margin: 0.9rem 0 0; font-size: 0.95rem; }
+.contact__status:empty { display: none; }
+.contact__status.is-done { margin-top: 0; font-size: 1.05rem; }
+.contact__status.is-error { color: var(--red); font-weight: 500; }
+
 /* ---------- About page ---------- */
 
 .about {

@@ -19,6 +19,7 @@ and emails you.
 | Header, footer, home page          | `index.html` (every other page copies its header and footer) |
 | Colours and layout                 | `assets/css/site.css`                  |
 | The site's address, live or test   | `content/site.json`                    |
+| The contact form (Web3Forms access key) | `index.html`, near the bottom |
 
 Pushing a change to GitHub rebuilds and republishes the site within a few
 minutes. You can also run it by hand: on GitHub, open **Actions → Update and
@@ -46,5 +47,7 @@ search engines. To switch:
    `www.canadianimals.com`, and tick **Enforce HTTPS** once it's offered.
 3. At the domain's DNS settings, point `www` at GitHub Pages instead of
    Squarespace (and the bare domain too), as GitHub's Pages docs describe.
-4. Add the analytics script, if you want one.
-5. Remove the `new` DNS record once everything works.
+4. At https://web3forms.com, change the contact form's website address to
+   `www.canadianimals.com`, then send yourself a test message from the live site.
+5. Add the analytics script, if you want one.
+6. Remove the `new` DNS record once everything works.
