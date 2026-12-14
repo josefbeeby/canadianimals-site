@@ -48,6 +48,7 @@
 - Alien Nymphs and Larva Bling
 - Fixing A 425-Million-Year-Old Misnomer
 - Arachnid Acne
+- One Caterpillar, Two Mistakes
 
 ## Birds
 - Magpies, Mines and the Loudest Animal in Alberta
