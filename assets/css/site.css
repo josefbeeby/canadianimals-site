@@ -867,6 +867,31 @@ a:hover { color: var(--red-dark); }
   color: var(--ink);
 }
 
+/* search box under the section buttons (assets/js/shorts-search.js) */
+.shorts-search {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 0;
+  text-align: center;
+}
+.shorts-search__input {
+  width: min(100%, 26rem);
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.shorts-search__input::placeholder { color: #8a8585; }
+.shorts-search__input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.shorts-search__status { margin: 0.6rem 0 0; font-size: 0.9rem; color: #5b5757; }
+.shorts-search__status:empty { display: none; }
+.shorts-search__status.is-empty { padding: 2rem 0 4rem; font-size: 1rem; }
+/* cards, sections and buttons the search hides */
+.shorts-page [hidden] { display: none !important; }
+
 /* clear both the header and the section chips when jumping */
 .shorts-section { scroll-margin-top: calc(var(--header-height) + 3.6rem); }
 

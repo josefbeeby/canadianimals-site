@@ -88,6 +88,12 @@
       <li><a href="#migration">Migration <span>4</span></a></li>
     </ul>
   </nav>
+  <div class="shorts-search" role="search">
+    <label class="visually-hidden" for="shorts-search">Search the shorts</label>
+    <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search the shorts"
+           autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <p class="shorts-search__status" role="status"></p>
+  </div>
 
   <section class="shorts-section" id="one-offs" aria-labelledby="one-offs-heading">
     <header class="shorts-section__head">
@@ -1018,6 +1024,7 @@
   });
 })();
 </script>
+<script src="/assets/js/shorts-search.js" defer></script>
 
 
 <footer class="site-footer">

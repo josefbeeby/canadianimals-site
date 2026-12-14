@@ -276,12 +276,19 @@ def main():
       {chr(10).join('      ' + c for c in chips).strip()}
     </ul>
   </nav>
+  <div class="shorts-search" role="search">
+    <label class="visually-hidden" for="shorts-search">Search the shorts</label>
+    <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search the shorts"
+           autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <p class="shorts-search__status" role="status"></p>
+  </div>
 
 {section("one-offs", "One-offs", "", shorts, False)}
 
 {chr(10).join(section(sr["slug"], sr["name"], sr.get("blurb", ""), sr["items"], True) for sr in series)}
 </main>
-{PLAYER}"""
+{PLAYER}<script src="/assets/js/shorts-search.js" defer></script>
+"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(head + main_html + tail)
     write_home(shorts)
