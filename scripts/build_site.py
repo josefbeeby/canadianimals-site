@@ -6,6 +6,10 @@
   when a link is posted on social media or in a message). Episode pages use
   the episode's thumbnail; every other page uses assets/img/share.jpg.
 - Writes sitemap.xml (the list of pages, for search engines) and robots.txt.
+- Stamps the links to the site's stylesheet and scripts with a short code
+  made from each file's contents (site.css?v=1a2b3c4d). Browsers keep a copy
+  of these files for a few minutes; when a file changes, so does its code, so
+  visitors get the new one straight away instead of a new page with old styles.
 
 The site's address and whether it is live come from content/site.json. While
 "live" is false, robots.txt asks search engines to stay away entirely, so the
@@ -14,6 +18,7 @@ test copy isn't indexed alongside the Squarespace site.
 Run from the website folder:  python3 scripts/build_site.py
 Uses only the Python standard library.
 """
+import hashlib
 import html
 import json
 import re
@@ -120,6 +125,27 @@ def add_share_tags(found):
         f.write_text(page)
 
 
+ASSET_LINK = re.compile(r'((?:href|src)=")(/?assets/(?:css|js)/[^"?]+)(?:\?v=[0-9a-f]+)?(")')
+
+
+def version_assets(found):
+    codes = {}
+
+    def stamp(m):
+        path = m.group(2).lstrip("/")
+        if path not in codes:
+            f = ROOT / path
+            codes[path] = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else None
+        code = codes[path]
+        return f"{m.group(1)}{m.group(2)}{'?v=' + code if code else ''}{m.group(3)}"
+
+    for f, _ in found:
+        page = f.read_text()
+        new = ASSET_LINK.sub(stamp, page)
+        if new != page:
+            f.write_text(new)
+
+
 def write_sitemap(found):
     urls = "\n".join(f"  <url><loc>{SITE}{a}</loc></url>" for _, a in found if a)
     (ROOT / "sitemap.xml").write_text(
@@ -143,6 +169,7 @@ def main():
     build_404()
     found = pages()
     add_share_tags(found)
+    version_assets(found)
     write_sitemap(found)
     write_robots()
     print(f"About and 404 pages built; share previews on {len(found)} pages; "
