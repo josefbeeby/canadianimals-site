@@ -271,17 +271,22 @@ def main():
 
     main_html = f"""<main class="shorts-page">
   <h1 class="band">Shorts</h1>
-  <nav class="shorts-nav" aria-label="Shorts sections">
-    <ul>
-      {chr(10).join('      ' + c for c in chips).strip()}
-    </ul>
-  </nav>
-  <div class="shorts-search" role="search">
-    <label class="visually-hidden" for="shorts-search">Search the shorts</label>
-    <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search the shorts"
-           autocomplete="off" spellcheck="false" enterkeyhint="search">
-    <p class="shorts-search__status" role="status"></p>
+  <div class="shorts-nav">
+    <div class="shorts-bar">
+      <nav aria-label="Shorts sections">
+        <ul>
+          {chr(10).join('          ' + c for c in chips).strip()}
+        </ul>
+      </nav>
+      <span class="shorts-search__divider" aria-hidden="true"></span>
+      <div class="shorts-search" role="search">
+        <label class="visually-hidden" for="shorts-search">Search the shorts</label>
+        <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search"
+               autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </div>
+    </div>
   </div>
+  <p class="shorts-search__status" role="status"></p>
 
 {section("one-offs", "One-offs", "", shorts, False)}
 

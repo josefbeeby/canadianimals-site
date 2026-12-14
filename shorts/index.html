@@ -75,25 +75,30 @@
 
 <main class="shorts-page">
   <h1 class="band">Shorts</h1>
-  <nav class="shorts-nav" aria-label="Shorts sections">
-    <ul>
-      <li><a href="#one-offs">One-offs <span>40</span></a></li>
-      <li class="shorts-nav__divider" aria-hidden="true"></li>
-      <li class="shorts-nav__label">Series</li>
-      <li><a href="#reading-rocks">Reading Rocks <span>7</span></a></li>
-      <li><a href="#the-east-coast">The East Coast <span>9</span></a></li>
-      <li><a href="#the-rideau-canal">The Rideau Canal <span>13</span></a></li>
-      <li><a href="#alberta">Alberta <span>11</span></a></li>
-      <li><a href="#point-pelee">Point Pelee <span>5</span></a></li>
-      <li><a href="#migration">Migration <span>4</span></a></li>
-    </ul>
-  </nav>
-  <div class="shorts-search" role="search">
-    <label class="visually-hidden" for="shorts-search">Search the shorts</label>
-    <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search the shorts"
-           autocomplete="off" spellcheck="false" enterkeyhint="search">
-    <p class="shorts-search__status" role="status"></p>
+  <div class="shorts-nav">
+    <div class="shorts-bar">
+      <nav aria-label="Shorts sections">
+        <ul>
+          <li><a href="#one-offs">One-offs <span>40</span></a></li>
+          <li class="shorts-nav__divider" aria-hidden="true"></li>
+          <li class="shorts-nav__label">Series</li>
+          <li><a href="#reading-rocks">Reading Rocks <span>7</span></a></li>
+          <li><a href="#the-east-coast">The East Coast <span>9</span></a></li>
+          <li><a href="#the-rideau-canal">The Rideau Canal <span>13</span></a></li>
+          <li><a href="#alberta">Alberta <span>11</span></a></li>
+          <li><a href="#point-pelee">Point Pelee <span>5</span></a></li>
+          <li><a href="#migration">Migration <span>4</span></a></li>
+        </ul>
+      </nav>
+      <span class="shorts-search__divider" aria-hidden="true"></span>
+      <div class="shorts-search" role="search">
+        <label class="visually-hidden" for="shorts-search">Search the shorts</label>
+        <input id="shorts-search" class="shorts-search__input" type="search" placeholder="Search"
+               autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </div>
+    </div>
   </div>
+  <p class="shorts-search__status" role="status"></p>
 
   <section class="shorts-section" id="one-offs" aria-labelledby="one-offs-heading">
     <header class="shorts-section__head">

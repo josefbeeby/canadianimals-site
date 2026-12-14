@@ -1,4 +1,4 @@
-// Shorts page: the search box under the section buttons.
+// Shorts page: the search box beside the section buttons.
 //
 // As you type, only the shorts that match stay on the page, still grouped
 // under One-offs and each series; sections with no matches are hidden, and the
@@ -6,7 +6,7 @@
 //
 // It matches the titles straight away. The captions, notes and transcripts are
 // in data/shorts-text.json (the same file the pop-up uses), which is fetched
-// the first time someone clicks into the box, and then searched too.
+// the first time someone clicks or types in the box, and then searched too.
 //
 // Every word typed has to appear somewhere, in any order, as the start of a
 // word: "ice" finds "ice" and "icefield" but not "notice", and half-typed
@@ -85,6 +85,7 @@
 
   let timer;
   input.addEventListener('input', () => {
+    loadText();   // usually already started when the box was clicked
     clearTimeout(timer);
     timer = setTimeout(() => {
       filter();
@@ -99,6 +100,18 @@
     if (e.key === 'Escape' && input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
     if (e.key === 'Enter') input.blur();   // closes the keyboard on phones
   });
+
+  // The search sits on the same line as the section buttons. If they don't
+  // both fit, move the search to its own line rather than hide buttons.
+  const page = document.querySelector('.shorts-page');
+  const row = document.querySelector('.shorts-bar ul');
+  function fit() {
+    page.classList.remove('is-stacked-search');
+    page.classList.toggle('is-stacked-search', row.scrollWidth > row.clientWidth + 1);
+  }
+  fit();
+  addEventListener('resize', fit);
+  document.fonts && document.fonts.ready.then(fit);   // widths change once the fonts load
 
   // arriving with ?q=... (a shared search)
   const q = new URLSearchParams(location.search).get('q');

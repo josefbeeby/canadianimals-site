@@ -867,28 +867,60 @@ a:hover { color: var(--red-dark); }
   color: var(--ink);
 }
 
-/* search box under the section buttons (assets/js/shorts-search.js) */
-.shorts-search {
+/* the search box, on the same line as the section buttons after a "|"
+   (assets/js/shorts-search.js) */
+.shorts-bar {
+  display: flex;
+  align-items: center;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.25rem var(--gutter) 0;
-  text-align: center;
+  padding: 0 var(--gutter);
 }
+.shorts-bar nav { flex: 0 1 auto; min-width: 0; }
+.shorts-bar ul { max-width: none; margin: 0; padding: 0.8rem 0; gap: 0.35rem; }
+.shorts-bar ul a { padding-inline: 0.65rem; }
+.shorts-search__divider {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  margin: 0.95rem 0.5rem;
+  background: rgba(18, 18, 18, 0.35);
+}
+.shorts-search { flex: 1 0 8rem; max-width: 18rem; }
 .shorts-search__input {
-  width: min(100%, 26rem);
-  padding: 0.55rem 1.1rem;
+  width: 100%;
+  padding: 0.3rem 0.9rem 0.3rem 2rem;
   border: 1px solid var(--red);
   border-radius: 999px;
-  background: var(--white);
+  /* magnifying glass */
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a74d4a' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 0.75rem 50% / 0.9rem;
   color: var(--ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 .shorts-search__input::placeholder { color: #8a8585; }
 .shorts-search__input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
-.shorts-search__status { margin: 0.6rem 0 0; font-size: 0.9rem; color: #5b5757; }
+.shorts-search__status {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem var(--gutter) 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #5b5757;
+}
 .shorts-search__status:empty { display: none; }
-.shorts-search__status.is-empty { padding: 2rem 0 4rem; font-size: 1rem; }
+.shorts-search__status.is-empty { padding-block: 3rem 4rem; font-size: 1rem; }
+/* when the buttons and the search don't both fit on one line (phones, narrow
+   windows, or once there are more series), shorts-search.js adds
+   .is-stacked-search and the search moves to its own line under the buttons */
+.is-stacked-search .shorts-bar { flex-wrap: wrap; padding: 0; }
+.is-stacked-search .shorts-bar nav { flex-basis: 100%; }
+.is-stacked-search .shorts-bar ul { padding: 0.8rem var(--gutter) 0.5rem; }
+.is-stacked-search .shorts-search__divider { display: none; }
+.is-stacked-search .shorts-search { flex-basis: 100%; max-width: none; padding: 0 var(--gutter) 0.7rem; text-align: center; }
+.is-stacked-search .shorts-search__input { max-width: 26rem; }
+.is-stacked-search .shorts-section { scroll-margin-top: calc(var(--header-height) + 6.2rem); }
 /* cards, sections and buttons the search hides */
 .shorts-page [hidden] { display: none !important; }
 
