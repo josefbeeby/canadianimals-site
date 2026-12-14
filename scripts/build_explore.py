@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_episodes import CONTENT as EPISODES, page_shell, read_episode  # noqa: E402
 import build_shorts  # noqa: E402
+from subject_icons import icon  # noqa: E402
 import report  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -297,7 +298,7 @@ def main():
       </li>""")
 
     chips = "\n".join(
-        f'      <li><a href="#{s["slug"]}" data-subject="{s["slug"]}">{html.escape(s["name"], quote=False)} '
+        f'      <li><a href="#{s["slug"]}" data-subject="{s["slug"]}">{icon(s["name"])}{html.escape(s["name"], quote=False)} '
         f'<span>{len(s["episodes"]) + len(s["shorts"]) + len(s["posts"])}</span></a></li>' for s in subjects)
 
     head, tail = page_shell()
@@ -317,9 +318,9 @@ def main():
   </div>
 
   <div class="explore-panel" id="panel-browse" role="tabpanel" aria-labelledby="tab-browse" hidden>
-    <nav class="shorts-nav explore-nav" aria-label="Subjects">
+    <nav class="shorts-nav explore-nav" aria-labelledby="explore-nav-label">
+      <p class="explore-nav__label" id="explore-nav-label">Videos by subject</p>
       <ul>
-        <li class="shorts-nav__label">Subjects</li>
 {chips}
       </ul>
     </nav>
