@@ -1226,11 +1226,18 @@ a:hover { color: var(--red-dark); }
   text-transform: uppercase;
   color: var(--ink);
 }
-.explore-nav ul { width: fit-content; max-width: 100%; padding-top: 0.6rem; }
-/* on wider screens the buttons wrap onto two even, centred lines rather than
-   scroll. The width suits the nine current subjects (five over four); if
-   subjects are added or renamed and one ends up alone, adjust it. */
-@media (min-width: 700px) {
+.explore-nav ul {
+  width: fit-content;
+  max-width: 100%;
+  gap: 0.3rem;
+  padding-top: 0.6rem;
+  padding-inline: 1rem;
+}
+/* all nine buttons sit on one line from about 1220px wide. Between phone and
+   that width they wrap onto two even, centred lines rather than scroll; on
+   phones they scroll sideways. Both numbers suit the nine current subjects:
+   if subjects are added or renamed, re-check them. */
+@media (min-width: 700px) and (max-width: 1219px) {
   .explore-nav ul { flex-wrap: wrap; justify-content: center; max-width: min(100%, 50rem); }
 }
 
@@ -1240,7 +1247,9 @@ a:hover { color: var(--red-dark); }
   --icon-cut: var(--paper);
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
+  gap: 0.3em;
+  padding-inline: 0.6rem;
+  font-size: 0.86rem;
 }
 .explore-nav a:hover,
 .explore-nav a[aria-current="true"] { --icon-cut: var(--red); }
