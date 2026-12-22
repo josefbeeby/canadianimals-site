@@ -37,6 +37,7 @@
 - Musseling In
 - Mystery Snails
 - Alien Nymphs and Larva Bling
+- Hungry Hungry Minnows
 
 ## Bugs
 - What Did Katy Do?
@@ -121,6 +122,7 @@
 - The Chameleon Of The Maritimes
 - Woodpeckers’ Secret Weapon
 - Why Do Birds Migrate?
+- Hungry Hungry Minnows
 
 ## Humans
 - Magpies, Mines and the Loudest Animal in Alberta

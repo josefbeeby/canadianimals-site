@@ -54,6 +54,10 @@
 - The Bizarre Fish of Pink Lake
 - A One-In-A-Thousand Lake In Gatineau
 
+## ZEC Pontiac | 46.4890, -76.3649
+- Turquoise Mystery Lake - Part 1 of 2
+- Turquoise Mystery Lake - Part 2 of 2
+
 ## Presqu’ile Provincial Park | 44.0104, -77.74
 - Horse Trees
 - Presqu’ile Centenniel

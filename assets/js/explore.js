@@ -361,10 +361,12 @@
     const rows = place.items.map((it, i) => {
       const ep = it.type === 'episode' ? d.episodes[it.id] : null;
       const s = ep ? null : d.shorts[it.id];
+      // the halves of a two-parter share a title, so say which is which
+      const kind = ep ? 'Episode' : s.part && !s.part.series ? `Short · ${esc(partLabel(s.part))}` : 'Short';
       const img = ep ? `/assets/img/youtube/${esc(ep.youtube)}.jpg` : esc(s.cover);
       return `<li><button type="button" data-item="${i}">
           <span class="map-list__thumb is-${it.type}"><img src="${img}" alt="" loading="lazy"></span>
-          <span><span class="map-list__kind">${ep ? 'Episode' : 'Short'}</span>
+          <span><span class="map-list__kind">${kind}</span>
           <span class="map-list__title">${esc((ep || s).title)}</span></span>
         </button></li>`;
     }).join('');
