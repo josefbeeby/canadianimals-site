@@ -60,7 +60,7 @@
 
 ## Presqu’ile Provincial Park | 44.0104, -77.74
 - Horse Trees
-- Presqu’ile Centenniel
+- Presqu’ile Centennial
 
 ## High Park | 43.6464, -79.4631
 - Wood Duck Rescue
