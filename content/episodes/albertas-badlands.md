@@ -27,6 +27,7 @@ I carried that memory into filming for this episode. Surely if 13-year-old me, c
 ## Related Posts
 
 - https://www.patreon.com/canadianimals/posts/triptychs-and-of-171813074
+- https://www.patreon.com/canadianimals/posts/secretive-178554276
 
 ## Transcript
 
