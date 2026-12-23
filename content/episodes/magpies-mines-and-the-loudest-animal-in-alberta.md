@@ -8,6 +8,9 @@ date: "2026-11-25"
 
 The wilds of Alberta are hidden in plain sight. A bird dubbed a local nuisance is secretly one of the smartest animals alive. A pristine mountain town sits atop a century of destructive coal mining. The loudest and most mysterious sound in the autumn forest comes from an animal who was extinct here a hundred years ago.
 
+## Related Posts
+
+- https://www.patreon.com/canadianimals/posts/canmore-alberta-178833826
 
 ## Transcript
 
