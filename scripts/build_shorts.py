@@ -17,6 +17,10 @@ transcript. Without JavaScript the cards simply link to Instagram/YouTube.
 The pop-up's text is saved to data/shorts-text.json and only loaded when
 someone opens a short, so the page itself stays light.
 
+A caption, note or transcript can link to another short by its key:
+[the words](/shorts/?short=KEY). It opens in the same pop-up, and the address
+also works by itself: it opens the Shorts page with that short playing.
+
 Run from the website folder:  python3 scripts/build_shorts.py
 Uses only the Python standard library.
 """
@@ -101,6 +105,10 @@ def write_text(shorts, series):
         for a, b in zip(sr["items"], sr["items"][1:]):
             texts[a["key"]]["next"] = b["key"]
             texts[b["key"]]["prev"] = a["key"]
+    for t in texts.values():
+        for key in re.findall(r'data-short="([\w-]+)"', json.dumps(t).replace('\\"', '"')):
+            if key not in texts:
+                print(f'  ! "{t["title"]}" links to a short that isn\'t on the site: {key}')
     TEXT.parent.mkdir(parents=True, exist_ok=True)
     TEXT.write_text(json.dumps(texts, ensure_ascii=False))
 
@@ -135,6 +143,10 @@ def section(sid, name, intro, items, in_series):
   </section>"""
 
 
+# a link to another short, marked so it opens in the pop-up
+SHORT_LINK = re.compile(r'<a href="/shorts/\?short=([\w-]+)">')
+
+
 def text_entry(item, group, episode_titles):
     entry = {"title": item["title"], "platform": item["platform"], "video": item["video"],
              "url": item["url"], "group": group}
@@ -145,7 +157,7 @@ def text_entry(item, group, episode_titles):
         entry["part"] = item["part_info"]
     for field in ("caption", "notes", "transcript"):
         if item.get(field):
-            entry[field] = markdown(item[field], 0)
+            entry[field] = SHORT_LINK.sub(r'<a href="/shorts/?short=\1" data-short="\1">', markdown(item[field], 0))
     return entry
 
 
@@ -226,6 +238,17 @@ PLAYER = """
     e.preventDefault();
     open(a.dataset.short, a.href);
   });
+
+  // /shorts/?short=KEY opens that short; closing it tidies the address
+  const linked = location.pathname === '/shorts/' && new URLSearchParams(location.search).get('short');
+  if (linked) {
+    open(linked, '/shorts/');
+    dialog.addEventListener('close', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('short');
+      history.replaceState(null, '', url);
+    }, { once: true });
+  }
 })();
 </script>
 """

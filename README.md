@@ -40,6 +40,10 @@ then open http://localhost:8000.
 The site currently runs as a test copy at new.canadianimals.com, hidden from
 search engines. To switch:
 
+Before switching, find a new home for the old blog post "Murderous Millinery".
+The notes for "A Brief History Of Birding" (in `content/shorts.json`) link to it
+on the Squarespace site, and that link stops working after the switch.
+
 1. In `content/site.json`, set `"url": "https://www.canadianimals.com"` and
    `"live": true`, and push. This replaces the "stay away" robots.txt with one
    that lets search engines in and points them at the sitemap.

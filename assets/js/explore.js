@@ -427,6 +427,13 @@
   view.addEventListener('click', e => {
     const row = e.target.closest('[data-item]');
     const other = e.target.closest('[data-short-part]');
+    const link = e.target.closest('a[data-short]');   // a link to another short, in the notes
+    if (link) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let new-tab clicks through
+      e.preventDefault();
+      play({ type: 'short', id: link.dataset.short });
+      return;
+    }
     if (other) play({ type: 'short', id: other.dataset.shortPart });
     else if (row) play(place.items[+row.dataset.item]);
     else if (e.target.closest('.map-player__back')) showList();
