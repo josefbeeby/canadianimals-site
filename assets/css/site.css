@@ -1141,6 +1141,63 @@ a:hover { color: var(--red-dark); }
   .short-player__close { position: fixed; z-index: 1; }
 }
 
+/* ---------- A short's own page (/shorts/<slug>/) ---------- */
+
+.short-page__inner,
+.short-page__more {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 2.75rem) var(--gutter);
+}
+.short-page__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.short-page__video {
+  position: sticky;                          /* stays beside the text as you read */
+  top: calc(var(--header-height) + 1.5rem);
+  width: min(100%, calc((100dvh - var(--header-height) - 3rem) * 9 / 16));
+  margin-left: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #111;
+}
+.short-page__video.is-instagram { aspect-ratio: 10 / 16; background: var(--white); }
+.short-page__video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.short-page__info { max-width: 68ch; }
+.short-page__info .episode__eyebrow { margin-bottom: 1rem; }
+.short-page__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.25vw, 2.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.short-page__info p { margin: 0 0 1rem; line-height: 1.65; }
+.short-page__info .short-player__group { margin: 0 0 0.2rem; }
+.short-page__caption { font-size: clamp(1rem, 1.3vw, 1.125rem); }
+.short-page__info h2 {
+  margin: 1.75rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid var(--red);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+.short-page__link { margin-top: 1.5rem; font-weight: 500; }
+.short-page__more { border-top: 1px solid rgba(18, 18, 18, 0.12); }
+.short-page__more .short-grid { margin-top: 1.25rem; }
+
+@media (max-width: 760px) {
+  .short-page__inner { grid-template-columns: minmax(0, 1fr); }
+  .short-page__video { position: static; width: min(100%, calc(78dvh * 9 / 16)); margin-inline: auto; }
+}
+
 /* ---------- Page not found ---------- */
 .not-found__body {
   max-width: 720px;

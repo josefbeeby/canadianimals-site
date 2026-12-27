@@ -171,7 +171,7 @@ def notes_html(notes):
     return "\n".join(f'        <div class="episode__note">\n{markdown(e, 10)}\n        </div>' for e in entries)
 
 
-def render(ep, head, tail, related=()):
+def render(ep, head, tail, related=(), slugs=None):
     title = html.escape(ep["title"], quote=False)
     vid = html.escape(ep["youtube"])
     s = ep["sections"]
@@ -224,9 +224,9 @@ def render(ep, head, tail, related=()):
     </section>""")
         if notes or related or posts:
             body = f"\n      <div class=\"episode__notes-body\">\n{notes_html(notes)}\n      </div>" if notes else ""
-            if related:   # the page has the pop-up player, so links to shorts open in it
-                from build_shorts import SHORT_LINK
-                body = SHORT_LINK.sub(r'<a href="/shorts/?short=\1" data-short="\1">', body)
+            if slugs:   # links to shorts open in the pop-up player, if the page has one
+                from build_shorts import link_shorts
+                body = link_shorts(body, slugs)
             # a long column scrolls with the page instead of staying pinned
             extra = " episode__notes--long" if (related or posts or len(notes) > 600) else ""
             parts.append(f"""    <aside class="episode__notes{extra}" aria-labelledby="notes-heading">
@@ -303,11 +303,12 @@ def main():
     shorts, series, _ = build_shorts.load()
     build_shorts.write_text(shorts, series)   # pop-up text, incl. links back to episodes
     every_short = shorts[::-1] + [i for sr in series for i in sr["items"]]   # oldest one-offs first
+    slugs = {s["key"]: s["slug"] for s in every_short}
     for ep in episodes:
         related = [s for s in every_short if s.get("episode") == ep["slug"]]
         dest = OUT / ep["slug"] / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(render(ep, head, tail, related))
+        dest.write_text(render(ep, head, tail, related, slugs))
         print(f"  /episodes/{ep['slug']}/")
     episodes.sort(key=lambda e: e.get("date", ""), reverse=True)
     (OUT / "index.html").write_text(render_list(episodes, head, tail))

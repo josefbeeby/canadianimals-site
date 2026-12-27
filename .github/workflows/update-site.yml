@@ -47,6 +47,7 @@ jobs:
           python3 scripts/build_episodes.py
           python3 scripts/build_shorts.py
           python3 scripts/build_explore.py
+          python3 scripts/build_redirects.py
           python3 scripts/build_site.py
 
       - name: Save changes

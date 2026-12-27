@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20e8bbe9">
+  <link rel="stylesheet" href="/assets/css/site.css?v=69c8c2b1">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <!-- share:start -->
@@ -143,7 +143,7 @@
         <h3 class="episode__notes-sub">Related Shorts</h3>
         <ul class="short-grid short-grid--compact">
         <li class="short-card">
-          <a href="https://www.youtube.com/shorts/7aiQgIalIEQ" data-short="7aiQgIalIEQ">
+          <a href="/shorts/ice-siege/" data-short="7aiQgIalIEQ">
             <div class="short-card__thumb">
               <img src="/assets/img/shorts/7aiQgIalIEQ.jpg" alt="" loading="lazy" width="540" height="960">
               <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -152,7 +152,7 @@
           </a>
         </li>
         <li class="short-card">
-          <a href="https://www.youtube.com/shorts/AIOrsxyLtUQ" data-short="AIOrsxyLtUQ">
+          <a href="/shorts/supercooling/" data-short="AIOrsxyLtUQ">
             <div class="short-card__thumb">
               <img src="/assets/img/shorts/AIOrsxyLtUQ.jpg" alt="" loading="lazy" width="540" height="960">
               <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -210,6 +210,8 @@
   const dialog = document.querySelector('.short-player:not(.map-player)');
   const $ = s => dialog.querySelector(s);
   let text = null;
+  let home = null;   // the page's own address, to put back when the pop-up closes
+  const here = location.pathname;
 
   async function open(key, fallbackUrl) {
     try {
@@ -227,13 +229,13 @@
     for (const [cls, key] of [['.short-player__prev', s.prev], ['.short-player__next', s.next]]) {
       const a = $(cls), to = key && text[key];
       a.hidden = !to;
-      if (to) { a.dataset.short = key; a.href = to.url; }
+      if (to) { a.dataset.short = key; a.href = to.page; }
     }
     $('.short-player__title').textContent = s.title;
     $('.short-player__caption').innerHTML = s.caption || '';
     $('.short-player__notes').innerHTML = s.notes ? '<h3>Notes</h3>' + s.notes : '';
     const ep = $('.short-player__episode');
-    ep.hidden = !s.episode || location.pathname === s.episode.url;   // no link to the page you're on
+    ep.hidden = !s.episode || here === s.episode.url;   // no link to the page you're on
     if (s.episode) { ep.querySelector('a').href = s.episode.url; ep.querySelector('a').textContent = s.episode.title; }
     const t = $('.short-player__transcript');
     t.hidden = !s.transcript; t.open = false;
@@ -242,11 +244,31 @@
     link.href = s.url;
     link.textContent = s.platform === 'youtube' ? 'Watch on YouTube →' : 'View on Instagram →';
     $('.short-player__info').scrollTop = 0;
-    if (!dialog.open) dialog.showModal();   // "Next in series" loads into the open pop-up
+    if (!dialog.open) {                     // "Next in series" loads into the open pop-up
+      const own = document.querySelector('.short-page__video iframe');   // don't play two at once
+      if (own) own.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      dialog.showModal();
+    }
+    if (home === null) home = location.href;
+    history.replaceState(history.state, '', s.page);   // so the address can be copied and shared
   }
 
-  function close() { dialog.close(); }
-  dialog.addEventListener('close', () => { $('.short-player__video').innerHTML = ''; });
+  function restoreAddress() {
+    if (home !== null) history.replaceState(history.state, '', home);
+    home = null;
+  }
+  function close() { restoreAddress(); dialog.close(); }
+  dialog.addEventListener('close', () => {   // also covers the Esc key
+    if (dialog.open) return;                 // already showing another short
+    restoreAddress();
+    $('.short-player__video').innerHTML = '';
+  });
+  // following a link out of the pop-up: put the address back first, so Back returns to this page
+  dialog.addEventListener('click', e => {
+    const a = e.target.closest('a[href]:not([data-short])');
+    if (a && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey) restoreAddress();
+  });
+  window.addEventListener('popstate', () => { home = null; if (dialog.open) close(); });   // Back button
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   $('.short-player__close').addEventListener('click', close);
 
@@ -258,15 +280,13 @@
     open(a.dataset.short, a.href);
   });
 
-  // /shorts/?short=KEY opens that short; closing it tidies the address
+  // /shorts/?short=KEY opens that short
   const linked = location.pathname === '/shorts/' && new URLSearchParams(location.search).get('short');
   if (linked) {
+    const url = new URL(location.href);
+    url.searchParams.delete('short');
+    history.replaceState(null, '', url);
     open(linked, '/shorts/');
-    dialog.addEventListener('close', () => {
-      const url = new URL(location.href);
-      url.searchParams.delete('short');
-      history.replaceState(null, '', url);
-    }, { once: true });
   }
 })();
 </script>

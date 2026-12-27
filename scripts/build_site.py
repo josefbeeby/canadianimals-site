@@ -4,7 +4,7 @@
   page (404.html), both with the shared header and footer from index.html.
 - Gives every page its share preview (the title, description and image shown
   when a link is posted on social media or in a message). Episode pages use
-  the episode's thumbnail; every other page uses assets/img/share.jpg.
+  the episode's thumbnail, and shorts' pages their cover; every other page uses assets/img/share.jpg.
 - Writes sitemap.xml (the list of pages, for search engines) and robots.txt.
 - Stamps the links to the site's stylesheet and scripts with a short code
   made from each file's contents (site.css?v=1a2b3c4d). Browsers keep a copy
@@ -33,6 +33,7 @@ SETTINGS = json.loads((ROOT / "content" / "site.json").read_text())
 SITE = SETTINGS["url"].rstrip("/")
 LIVE = bool(SETTINGS.get("live"))
 SKIP_DIRS = {"assets", "content", "data", "scripts", ".github", ".git"}
+FORWARD_MARK = "<!-- forwarding page -->"
 SHARE_START, SHARE_END = "<!-- share:start -->", "<!-- share:end -->"
 
 
@@ -83,6 +84,8 @@ def pages():
         rel = f.relative_to(ROOT)
         if rel.parts[0] in SKIP_DIRS:
             continue
+        if FORWARD_MARK in f.read_text():   # an old address (build_redirects.py)
+            continue
         if f.name == "index.html":
             found.append((f, "/" + "".join(p + "/" for p in rel.parts[:-1])))
         elif f.name == "404.html":
@@ -100,6 +103,9 @@ def share_tags(page, address):
     if address and address.startswith("/episodes/") and address != "/episodes/" and video:
         if (ROOT / "assets" / "img" / "youtube" / f"{video.group(1)}.jpg").exists():
             image = f"/assets/img/youtube/{video.group(1)}.jpg"
+    own = re.search(r'data-share-image="([^"]+)"', page)   # a short's cover
+    if own:
+        image = own.group(1)
     tags = [
         f'<meta property="og:site_name" content="Canadianimals">',
         f'<meta property="og:type" content="website">',

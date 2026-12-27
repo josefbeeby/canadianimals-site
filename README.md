@@ -18,8 +18,13 @@ and emails you.
 | Explore page map pins              | `content/map.md`                       |
 | Header, footer, home page          | `index.html` (every other page copies its header and footer) |
 | Colours and layout                 | `assets/css/site.css`                  |
+| Where old Squarespace addresses forward to | `content/redirects.csv`        |
 | The site's address, live or test   | `content/site.json`                    |
 | The contact form (Web3Forms access key) | `index.html`, near the bottom |
+
+Folders such as `blog/`, `oneoffs/` and `alberta-2022/` only hold small
+forwarding pages for addresses from the old Squarespace site. They're made from
+`content/redirects.csv`, so edit that rather than the folders.
 
 Pushing a change to GitHub rebuilds and republishes the site within a few
 minutes. You can also run it by hand: on GitHub, open **Actions → Update and
@@ -30,6 +35,7 @@ To preview locally, from this folder:
     python3 scripts/build_episodes.py
     python3 scripts/build_shorts.py
     python3 scripts/build_explore.py
+    python3 scripts/build_redirects.py
     python3 scripts/build_site.py
     python3 -m http.server 8000
 

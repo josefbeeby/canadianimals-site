@@ -206,7 +206,7 @@ def render_cards(episodes):
         cards.append(f"""        <li class="episode-card">
           <a href="/episodes/{v['slug']}/">
             <div class="episode-card__thumb">
-              <img src="assets/img/youtube/{v['id']}.jpg" alt="" loading="lazy" width="1280" height="720">
+              <img src="/assets/img/youtube/{v['id']}.jpg" alt="" loading="lazy" width="1280" height="720">
               <svg class="episode-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
             <h3 class="episode-card__title">{title}</h3>

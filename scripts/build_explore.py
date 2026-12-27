@@ -263,7 +263,7 @@ def main():
         "subjects": subjects,
         "pins": pins,
         "episodes": {i: {k: episodes[i][k] for k in ("title", "youtube", "about")} for i in sorted(used_eps)},
-        "shorts": {i: {"title": shorts[i]["title"], "cover": shorts[i]["cover"], "url": shorts[i]["url"],
+        "shorts": {i: {"title": shorts[i]["title"], "cover": shorts[i]["cover"], "url": shorts[i]["url"], "page": build_shorts.page_url(shorts[i]),
                        "platform": shorts[i]["platform"], "video": shorts[i]["video"],
                        **({"part": shorts[i]["part_info"]} if "part_info" in shorts[i] else {})}
                    for i in sorted(used_shorts)},
@@ -285,7 +285,7 @@ def main():
                 title, href, kind = episodes[it["id"]]["title"], f'/episodes/{it["id"]}/', "Episode"
             else:
                 sh = shorts[it["id"]]
-                title, href, kind = sh["title"], sh["url"], f'Short · {sh["series_label"]}' if "series_label" in sh else "Short"
+                title, href, kind = sh["title"], build_shorts.page_url(sh), f'Short · {sh["series_label"]}' if "series_label" in sh else "Short"
             rows.append(f'          <li><a href="{html.escape(href)}" data-pin="{i}" data-item="{j}">'
                         f'{html.escape(title, quote=False)}</a> <span class="place__kind">{kind}</span></li>')
         province = (f'<span class="place__province">{html.escape(pin["province"], quote=False)}</span>'

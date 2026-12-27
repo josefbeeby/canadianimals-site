@@ -30,7 +30,7 @@
 
   const shortCard = (key, s) => `
         <li class="short-card">
-          <a href="${esc(s.url)}" data-short="${esc(key)}">
+          <a href="${esc(s.page)}" data-short="${esc(key)}">
             <div class="short-card__thumb">
               <img src="${esc(s.cover)}" alt="" loading="lazy" width="540" height="960">
               <svg class="short-card__play" viewBox="0 0 24 24" aria-hidden="true">${PLAY}</svg>
@@ -334,6 +334,18 @@
   const dialog = document.querySelector('.map-player');
   const view = dialog.querySelector('.map-player__view');
   let place = null, shortText = null;
+  let home = null;   // the page's own address, to put back when the pop-up closes
+
+  // while a short is playing, the address bar shows its own page, to copy and share
+  function setAddress(page) {
+    if (page) {
+      if (home === null) home = location.href;
+      history.replaceState(history.state, '', page);
+    } else if (home !== null) {
+      history.replaceState(history.state, '', home);
+      home = null;
+    }
+  }
 
   function setView(kind, html) {
     const wide = matchMedia('(min-width: 761px)').matches;
@@ -357,6 +369,7 @@
   }
 
   async function showList() {
+    setAddress(null);
     const d = await data;
     const rows = place.items.map((it, i) => {
       const ep = it.type === 'episode' ? d.episodes[it.id] : null;
@@ -422,6 +435,7 @@
           <p class="short-player__link"><a href="${esc(s.url)}">${s.platform === 'youtube' ? 'Watch on YouTube' : 'View on Instagram'} &rarr;</a></p>
         </div>
       </div>`);
+    setAddress(s.page);
   }
 
   view.addEventListener('click', e => {
@@ -434,12 +448,16 @@
       play({ type: 'short', id: link.dataset.short });
       return;
     }
+    // following a link out of the pop-up: put the address back first, so Back returns to this page
+    if (e.target.closest('a[href]') && !e.metaKey && !e.ctrlKey && !e.shiftKey) setAddress(null);
     if (other) play({ type: 'short', id: other.dataset.shortPart });
     else if (row) play(place.items[+row.dataset.item]);
     else if (e.target.closest('.map-player__back')) showList();
   });
-  dialog.querySelector('.short-player__close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => { if (!dialog.open) view.innerHTML = ''; });   // stops the video
+  const close = () => { setAddress(null); dialog.close(); };
+  dialog.querySelector('.short-player__close').addEventListener('click', close);
+  dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+  window.addEventListener('popstate', () => { home = null; if (dialog.open) dialog.close(); });   // Back button
+  dialog.addEventListener('close', () => { if (!dialog.open) { setAddress(null); view.innerHTML = ''; } });   // stops the video
   route();
 })();

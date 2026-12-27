@@ -12,6 +12,7 @@
     {
       "key": "UiInfM5q630",
       "title": "This Caterpillar is not a Caterpillar",
+      "slug": "this-caterpillar-is-not-a-caterpillar",
       "date": "2026-10-26",
       "platform": "youtube",
       "video": "UiInfM5q630",
@@ -24,6 +25,7 @@
     {
       "key": "nBDBN85VPAs",
       "title": "What Did Katy Do?",
+      "slug": "what-did-katy-do",
       "date": "2026-10-19",
       "platform": "youtube",
       "video": "nBDBN85VPAs",
@@ -36,6 +38,7 @@
     {
       "key": "AIOrsxyLtUQ",
       "title": "Supercooling",
+      "slug": "supercooling",
       "date": "2026-10-12",
       "platform": "youtube",
       "video": "AIOrsxyLtUQ",
@@ -49,6 +52,7 @@
     {
       "key": "3Ou4eRjiLgI",
       "title": "Macoun Marsh",
+      "slug": "macoun-marsh",
       "date": "2026-10-06",
       "platform": "youtube",
       "video": "3Ou4eRjiLgI",
@@ -62,6 +66,7 @@
     {
       "key": "BjN65Yd6s3c",
       "title": "What Can a Turkey Feather Tell Us?",
+      "slug": "what-can-a-turkey-feather-tell-us",
       "date": "2026-09-28",
       "platform": "youtube",
       "video": "BjN65Yd6s3c",
@@ -75,6 +80,7 @@
     {
       "key": "5CECZJSbls8",
       "title": "Crayfish Dash",
+      "slug": "crayfish-dash",
       "date": "2026-09-14",
       "platform": "youtube",
       "video": "5CECZJSbls8",
@@ -87,6 +93,7 @@
     {
       "key": "7aiQgIalIEQ",
       "title": "Ice Siege",
+      "slug": "ice-siege",
       "date": "2026-09-07",
       "platform": "youtube",
       "video": "7aiQgIalIEQ",
@@ -100,6 +107,7 @@
     {
       "key": "CWf8fAjPjKs",
       "title": "Mystery Bee",
+      "slug": "mystery-bee",
       "date": "2026-08-31",
       "platform": "youtube",
       "video": "CWf8fAjPjKs",
@@ -112,6 +120,7 @@
     {
       "key": "1urc54ACOHw",
       "title": "Why am I seeing little piles of red bugs this summer?",
+      "slug": "why-am-i-seeing-little-piles-of-red-bugs-this-summer",
       "date": "2026-08-16",
       "platform": "youtube",
       "video": "1urc54ACOHw",
@@ -124,6 +133,7 @@
     {
       "key": "wkihLw92Q38",
       "title": "Solving a Misnomer Mystery",
+      "slug": "solving-a-misnomer-mystery",
       "date": "2026-08-10",
       "platform": "youtube",
       "video": "wkihLw92Q38",
@@ -137,6 +147,7 @@
     {
       "key": "WgyRmTDI4DY",
       "title": "Why Do Red-Winged Blackbirds attack?",
+      "slug": "why-do-red-winged-blackbirds-attack",
       "date": "2026-08-03",
       "platform": "youtube",
       "video": "WgyRmTDI4DY",
@@ -149,6 +160,7 @@
     {
       "key": "DKzZTl_RalB",
       "title": "Secrets of the Skunk Cabbage",
+      "slug": "secrets-of-the-skunk-cabbage",
       "date": "2025-06-12",
       "platform": "youtube",
       "video": "vw1I5UE5gQM",
@@ -161,6 +173,7 @@
     {
       "key": "DI4Z1SCpW0j",
       "title": "Turquoise Mystery Lake - Part 2 of 2",
+      "slug": "turquoise-mystery-lake-part-2-of-2",
       "date": "2025-04-25",
       "platform": "youtube",
       "video": "0O2GutO_L7s",
@@ -173,6 +186,7 @@
     {
       "key": "DIXDLLfJiuR",
       "title": "Turquoise Mystery Lake - Part 1 of 2",
+      "slug": "turquoise-mystery-lake-part-1-of-2",
       "date": "2025-04-12",
       "platform": "youtube",
       "video": "JMySF-7Yfq4",
@@ -185,6 +199,7 @@
     {
       "key": "C-bdUzaRwut",
       "title": "Snapping Turtles Are Impossible - Update",
+      "slug": "snapping-turtles-are-impossible-update",
       "date": "2024-08-08",
       "platform": "youtube",
       "video": "T-CxTw5I938",
@@ -197,6 +212,7 @@
     {
       "key": "Cs9499IvDYh",
       "title": "Why Are There So Many Black Squirrels In Toronto?",
+      "slug": "why-are-there-so-many-black-squirrels-in-toronto",
       "date": "2023-06-03",
       "platform": "youtube",
       "video": "gs0SYeJaHdI",
@@ -209,6 +225,7 @@
     {
       "key": "Csr3eC_vZ7M",
       "title": "“Black Squirrels” Don’t Exist",
+      "slug": "black-squirrels-dont-exist",
       "date": "2023-05-29",
       "platform": "youtube",
       "video": "sDzerba7YV8",
@@ -221,6 +238,7 @@
     {
       "key": "CsJ4dkbArtD",
       "title": "How Melanin Helps Seagulls Soar",
+      "slug": "how-melanin-helps-seagulls-soar",
       "date": "2023-05-14",
       "platform": "youtube",
       "video": "OCIgezxz2zk",
@@ -233,6 +251,7 @@
     {
       "key": "Cr1vlOGNgjH",
       "title": "How Do Birds Get Their Colours?",
+      "slug": "how-do-birds-get-their-colours",
       "date": "2023-05-06",
       "platform": "youtube",
       "video": "-9Lio_6-XXE",
@@ -245,6 +264,7 @@
     {
       "key": "CrjvHWrvFt1",
       "title": "How Is A Snail Like A Finch?",
+      "slug": "how-is-a-snail-like-a-finch",
       "date": "2023-04-29",
       "platform": "youtube",
       "video": "i7kdGbLjFxU",
@@ -257,6 +277,7 @@
     {
       "key": "CrRs45hgImA",
       "title": "The Bizarre Fish of Pink Lake",
+      "slug": "the-bizarre-fish-of-pink-lake",
       "date": "2023-04-21",
       "platform": "youtube",
       "video": "TA_dHQ8agwI",
@@ -269,6 +290,7 @@
     {
       "key": "CrDxMokgmyb",
       "title": "A One-In-A-Thousand Lake In Gatineau",
+      "slug": "a-one-in-a-thousand-lake-in-gatineau",
       "date": "2023-04-15",
       "platform": "youtube",
       "video": "z9rHOegoouI",
@@ -281,6 +303,7 @@
     {
       "key": "CjY8fk0uG06",
       "title": "Boxelder Invasion",
+      "slug": "boxelder-invasion",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "r32jBkxM3OQ",
@@ -293,6 +316,7 @@
     {
       "key": "Ch5DGZfp3YX",
       "title": "Cowbird Hunt",
+      "slug": "cowbird-hunt",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "XR3mW4zxgqg",
@@ -305,6 +329,7 @@
     {
       "key": "Ci31XjBPGUo",
       "title": "Everything But A Turkey",
+      "slug": "everything-but-a-turkey",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "F3E75uzB_x0",
@@ -317,6 +342,7 @@
     {
       "key": "CinqfqaMe2N",
       "title": "Horse Trees",
+      "slug": "horse-trees",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "5RCXuByK18g",
@@ -329,6 +355,7 @@
     {
       "key": "CiVOD2qul_o",
       "title": "Presqu’ile Centennial",
+      "slug": "presquile-centennial",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "CE7KEzC2NdE",
@@ -341,6 +368,7 @@
     {
       "key": "CjGdHsttxcO",
       "title": "Stowaway",
+      "slug": "stowaway",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "5XfuOqx2MG0",
@@ -353,6 +381,7 @@
     {
       "key": "CiIRPXpgvsg",
       "title": "Turquoise Mystery Lake",
+      "slug": "turquoise-mystery-lake",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "n_i2XZ2SrvQ",
@@ -365,6 +394,7 @@
     {
       "key": "ChpKlWTgIux",
       "title": "Wood Duck Rescue",
+      "slug": "wood-duck-rescue",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "eWDz5Jsrb4k",
@@ -377,6 +407,7 @@
     {
       "key": "CkQi6uFJ3q9",
       "title": "Zombie Fish",
+      "slug": "zombie-fish",
       "date": "2023-01-18",
       "platform": "youtube",
       "video": "2OS3Hc_hQ44",
@@ -389,6 +420,7 @@
     {
       "key": "fDAK6o1MtwU",
       "title": "The Scoop on Scaups",
+      "slug": "the-scoop-on-scaups",
       "date": "2026-07-27",
       "platform": "youtube",
       "video": "fDAK6o1MtwU",
@@ -402,6 +434,7 @@
     {
       "key": "7hpJKO1DpCc",
       "title": "Merganser Adoption",
+      "slug": "merganser-adoption",
       "date": "2026-07-20",
       "platform": "youtube",
       "video": "7hpJKO1DpCc",
@@ -415,6 +448,7 @@
     {
       "key": "KIst8MVuQRk",
       "title": "How Three Animals Handle Underwater Hunting",
+      "slug": "how-three-animals-handle-underwater-hunting",
       "date": "2026-07-13",
       "platform": "youtube",
       "video": "KIst8MVuQRk",
@@ -428,6 +462,7 @@
     {
       "key": "iRiU0uUQtbM",
       "title": "How to Identify Mergansers",
+      "slug": "how-to-identify-mergansers",
       "date": "2026-07-09",
       "platform": "youtube",
       "video": "iRiU0uUQtbM",
@@ -441,6 +476,7 @@
     {
       "key": "IjHY0nxuT34",
       "title": "How New Brunswick Chose its Provincial Bird",
+      "slug": "how-new-brunswick-chose-its-provincial-bird",
       "date": "2026-06-27",
       "platform": "youtube",
       "video": "IjHY0nxuT34",
@@ -454,6 +490,7 @@
     {
       "key": "DZVLUu_o4Ft",
       "title": "Speaking Chickadee",
+      "slug": "speaking-chickadee",
       "date": "2026-06-08",
       "platform": "instagram",
       "video": "DZVLUu_o4Ft",
@@ -467,6 +504,7 @@
     {
       "key": "yk9Ic1vivyc",
       "title": "Sunfish, Twofish, Eyespot, Whyspot?",
+      "slug": "sunfish-twofish-eyespot-whyspot",
       "date": "2026-11-30",
       "platform": "youtube",
       "video": "yk9Ic1vivyc",
@@ -479,6 +517,7 @@
     {
       "key": "ro1khAEXWJ4",
       "title": "Arachnid Acne",
+      "slug": "arachnid-acne",
       "date": "2026-12-07",
       "platform": "youtube",
       "video": "ro1khAEXWJ4",
@@ -491,6 +530,7 @@
     {
       "key": "JX0TFyfjlEA",
       "title": "One Caterpillar, Two Mistakes",
+      "slug": "one-caterpillar-two-mistakes",
       "date": "2026-12-14",
       "platform": "youtube",
       "video": "JX0TFyfjlEA",
@@ -503,6 +543,7 @@
     {
       "key": "_p_5GKXkLSU",
       "title": "Hungry Hungry Minnows",
+      "slug": "hungry-hungry-minnows",
       "date": "2026-12-21",
       "platform": "youtube",
       "video": "_p_5GKXkLSU",
@@ -522,6 +563,7 @@
         {
           "key": "DFeE20NJoDg",
           "title": "Chaudiere Falls",
+          "slug": "chaudiere-falls",
           "date": "2025-01-30",
           "platform": "youtube",
           "video": "dCx7IQ3SrCA",
@@ -535,6 +577,7 @@
         {
           "key": "DFwFoV2pyg9",
           "title": "Grand Falls",
+          "slug": "grand-falls",
           "date": "2025-02-06",
           "platform": "youtube",
           "video": "Fgk6z-CB10E",
@@ -548,6 +591,7 @@
         {
           "key": "DGCL_6_JtDS",
           "title": "The Bay Of Fundy’s Sculpted Sandstone",
+          "slug": "the-bay-of-fundys-sculpted-sandstone",
           "date": "2025-02-13",
           "platform": "youtube",
           "video": "rBhO6Imo1Cc",
@@ -561,6 +605,7 @@
         {
           "key": "DGmJiHgJJ93",
           "title": "The South Mountain Batholith",
+          "slug": "the-south-mountain-batholith",
           "date": "2025-02-28",
           "platform": "youtube",
           "video": "RjLx8N1vuAA",
@@ -574,6 +619,7 @@
         {
           "key": "DHKME-HpwZy",
           "title": "The Cape Breton Highlands",
+          "slug": "the-cape-breton-highlands",
           "date": "2025-03-13",
           "platform": "youtube",
           "video": "4SbsiI45rjY",
@@ -587,6 +633,7 @@
         {
           "key": "DHbxFHGykVN",
           "title": "The Secret Of Joggins (Part 1 of 2)",
+          "slug": "the-secret-of-joggins-part-1-of-2",
           "date": "2025-03-20",
           "platform": "youtube",
           "video": "I85FyGkDxTU",
@@ -600,6 +647,7 @@
         {
           "key": "DHuJChoJNVJ",
           "title": "The Secret Of Joggins (Part 2 of 2)",
+          "slug": "the-secret-of-joggins-part-2-of-2",
           "date": "2025-03-27",
           "platform": "youtube",
           "video": "wHUDC8JZCeE",
@@ -620,6 +668,7 @@
         {
           "key": "C-tVIajRnIM",
           "title": "Intro",
+          "slug": "the-east-coast-intro",
           "date": "2019-03-11",
           "platform": "youtube",
           "video": "5qQRz7ZtE-c",
@@ -633,6 +682,7 @@
         {
           "key": "C-_OkGHxw0C",
           "title": "The Intertidal",
+          "slug": "the-intertidal",
           "date": "2024-08-29",
           "platform": "youtube",
           "video": "Lf0yhKnEg-w",
@@ -646,6 +696,7 @@
         {
           "key": "C_Ram4_xqka",
           "title": "Purple Worth More Than Gold",
+          "slug": "purple-worth-more-than-gold",
           "date": "2024-08-29",
           "platform": "youtube",
           "video": "xMfThDOWIyg",
@@ -659,6 +710,7 @@
         {
           "key": "C_jc87ZJvK1",
           "title": "Everything About A Sea Star Is Bizarre",
+          "slug": "everything-about-a-sea-star-is-bizarre",
           "date": "2024-09-05",
           "platform": "youtube",
           "video": "Hv2ZhQmS7_A",
@@ -672,6 +724,7 @@
         {
           "key": "C_00arsJgE9",
           "title": "One Of The Rarest Canadian Animals Under Your Feet",
+          "slug": "one-of-the-rarest-canadian-animals-under-your-feet",
           "date": "2024-09-12",
           "platform": "youtube",
           "video": "f2HdPC5eQP8",
@@ -685,6 +738,7 @@
         {
           "key": "DAI-99NJPba",
           "title": "Hermit Crabs And The Shell Game",
+          "slug": "hermit-crabs-and-the-shell-game",
           "date": "2024-09-20",
           "platform": "youtube",
           "video": "cxgHfh2LdZg",
@@ -698,6 +752,7 @@
         {
           "key": "DAraww6JxAb",
           "title": "What Good Is An Eye Halfway Around Your Head?",
+          "slug": "what-good-is-an-eye-halfway-around-your-head",
           "date": "2024-10-04",
           "platform": "youtube",
           "video": "gnTLaVL4Pgc",
@@ -711,6 +766,7 @@
         {
           "key": "DByTKVmp4F5",
           "title": "The Chameleon Of The Maritimes",
+          "slug": "the-chameleon-of-the-maritimes",
           "date": "2024-10-31",
           "platform": "youtube",
           "video": "DLnDwiGmsmk",
@@ -724,6 +780,7 @@
         {
           "key": "DCpWu_ASvXP",
           "title": "An Ecosystem In A Pitcher",
+          "slug": "an-ecosystem-in-a-pitcher",
           "date": "2024-11-21",
           "platform": "youtube",
           "video": "Rh2lgr6vONc",
@@ -744,6 +801,7 @@
         {
           "key": "Cjxi1c4vTdz",
           "title": "Intro",
+          "slug": "the-rideau-canal-intro",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "87NuXhg0D7Y",
@@ -757,6 +815,7 @@
         {
           "key": "Cj8_UvWOmJE",
           "title": "Malaria In Canada",
+          "slug": "malaria-in-canada",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "GCGI3vJwHCA",
@@ -770,6 +829,7 @@
         {
           "key": "CkiltgOJH6D",
           "title": "Invaders",
+          "slug": "invaders",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "sosEDiC7jcc",
@@ -783,6 +843,7 @@
         {
           "key": "Ck1rrMovUS0",
           "title": "The Birth Of Hogsback Falls",
+          "slug": "the-birth-of-hogsback-falls",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "SkRItLLMLDU",
@@ -796,6 +857,7 @@
         {
           "key": "ClGpuJyuqru",
           "title": "Musseling In",
+          "slug": "musseling-in",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "DkRQFIdwgTA",
@@ -809,6 +871,7 @@
         {
           "key": "ClXPl0FLVVJ",
           "title": "Mystery Snails",
+          "slug": "mystery-snails",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "6FR5dL0yqRY",
@@ -822,6 +885,7 @@
         {
           "key": "Clr0msKOJs6",
           "title": "Woodpeckers’ Secret Weapon",
+          "slug": "woodpeckers-secret-weapon",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "3_PtAjn1Z9g",
@@ -835,6 +899,7 @@
         {
           "key": "Cl9WagEs3iH",
           "title": "Wag’s Lodge",
+          "slug": "wags-lodge",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "DM9ZOEnq75w",
@@ -848,6 +913,7 @@
         {
           "key": "CmXQ3PnL8pp",
           "title": "Alien Nymphs and Larva Bling",
+          "slug": "alien-nymphs-and-larva-bling",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "zI7qDeu8-to",
@@ -861,6 +927,7 @@
         {
           "key": "CmfkV2sIyxm",
           "title": "Fixing A 425-Million-Year-Old Misnomer",
+          "slug": "fixing-a-425-million-year-old-misnomer",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "l3dfTjyak0w",
@@ -874,6 +941,7 @@
         {
           "key": "CmxUosXozaH",
           "title": "Snapping Turtles Are Impossible",
+          "slug": "snapping-turtles-are-impossible",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "bW-cy5fZItM",
@@ -887,6 +955,7 @@
         {
           "key": "CnDKwcIoGdA",
           "title": "Are Walnuts Worth It?",
+          "slug": "are-walnuts-worth-it",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "IjVmI8tXpaw",
@@ -900,6 +969,7 @@
         {
           "key": "CnVegvvIXWu",
           "title": "How The Rideau Got Its Name(S)",
+          "slug": "how-the-rideau-got-its-names",
           "date": "2023-01-18",
           "platform": "youtube",
           "video": "58XgDwMW1rA",
@@ -920,6 +990,7 @@
         {
           "key": "CnnKt7rodFj",
           "title": "Intro",
+          "slug": "alberta-intro",
           "date": "2023-02-11",
           "platform": "youtube",
           "video": "JKREORMbv78",
@@ -933,6 +1004,7 @@
         {
           "key": "Cn5TQjqu-8W",
           "title": "Why Does Alberta Have Badlands?",
+          "slug": "why-does-alberta-have-badlands",
           "date": "2023-02-11",
           "platform": "youtube",
           "video": "hHtvL9BulAQ",
@@ -946,6 +1018,7 @@
         {
           "key": "CoSyGLwscyg",
           "title": "What Makes The Badlands So Bad?",
+          "slug": "what-makes-the-badlands-so-bad",
           "date": "2023-02-11",
           "platform": "youtube",
           "video": "P5LQ1YfxZA8",
@@ -959,6 +1032,7 @@
         {
           "key": "CodgYe_rq3Q",
           "title": "Buffalo Stones And Dinosaur Skulls",
+          "slug": "buffalo-stones-and-dinosaur-skulls",
           "date": "2023-02-11",
           "platform": "youtube",
           "video": "FbDUvaTgPNk",
@@ -972,6 +1046,7 @@
         {
           "key": "CoxplTsOtB5",
           "title": "Why Do Magpies Have A Bad Reputation?",
+          "slug": "why-do-magpies-have-a-bad-reputation",
           "date": "2023-02-19",
           "platform": "youtube",
           "video": "dUPfhknCVFg",
@@ -985,6 +1060,7 @@
         {
           "key": "CpBj5qFpvSU",
           "title": "Silver Lining On A Midge Cloud",
+          "slug": "silver-lining-on-a-midge-cloud",
           "date": "2023-03-01",
           "platform": "youtube",
           "video": "lT7GzXh44r4",
@@ -998,6 +1074,7 @@
         {
           "key": "CpTiXMhL5Ni",
           "title": "Reclaiming Canmore Part 1",
+          "slug": "reclaiming-canmore-part-1",
           "date": "2023-03-03",
           "platform": "youtube",
           "video": "cZvjpqJMRxY",
@@ -1011,6 +1088,7 @@
         {
           "key": "CplhCIDOO7g",
           "title": "Reclaiming Canmore Part 2",
+          "slug": "reclaiming-canmore-part-2",
           "date": "2023-03-17",
           "platform": "youtube",
           "video": "6gVNDn_Z8zA",
@@ -1024,6 +1102,7 @@
         {
           "key": "CqJhiXZOyFz",
           "title": "Secret of the Elk Bugle",
+          "slug": "secret-of-the-elk-bugle",
           "date": "2023-03-25",
           "platform": "youtube",
           "video": "7Vgnhm-OLlM",
@@ -1037,6 +1116,7 @@
         {
           "key": "CqbjeYNslc5",
           "title": "The Impossible Pictographs of Grotto Creek Canyon",
+          "slug": "the-impossible-pictographs-of-grotto-creek-canyon",
           "date": "2023-03-31",
           "platform": "youtube",
           "video": "vdLJPyz2l5g",
@@ -1050,6 +1130,7 @@
         {
           "key": "CqvXt6nMh_y",
           "title": "More Stories I Wish I Could Tell",
+          "slug": "more-stories-i-wish-i-could-tell",
           "date": "2023-04-07",
           "platform": "youtube",
           "video": "NnlGIeuATs4",
@@ -1071,6 +1152,7 @@
         {
           "key": "Ctz3VnJr_j6",
           "title": "The Origins of Point Pelee",
+          "slug": "the-origins-of-point-pelee",
           "date": "2023-06-24",
           "platform": "youtube",
           "video": "X1z2UTIay5I",
@@ -1084,6 +1166,7 @@
         {
           "key": "CuF34zUrGU7",
           "title": "Why Is Point Pelee So Famous?",
+          "slug": "why-is-point-pelee-so-famous",
           "date": "2023-07-01",
           "platform": "youtube",
           "video": "B22ldJtJXD8",
@@ -1097,6 +1180,7 @@
         {
           "key": "CuX3ww0JHs4",
           "title": "A Brief History Of Birding",
+          "slug": "a-brief-history-of-birding",
           "date": "2023-07-11",
           "platform": "youtube",
           "video": "XECtVxmxxNk",
@@ -1110,6 +1194,7 @@
         {
           "key": "CvN-9TKtZ9W",
           "title": "Birding 2.0",
+          "slug": "birding-2-0",
           "date": "2023-07-29",
           "platform": "youtube",
           "video": "m9ZOG7sl1qI",
@@ -1123,6 +1208,7 @@
         {
           "key": "Cv0lSO5Au9R",
           "title": "Everything But The Birds",
+          "slug": "everything-but-the-birds",
           "date": "2023-08-12",
           "platform": "youtube",
           "video": "iKXntmyILr4",
@@ -1143,6 +1229,7 @@
         {
           "key": "C9A0n0mxBjy",
           "title": "How Do Birds Migrate?",
+          "slug": "how-do-birds-migrate",
           "date": "2024-07-05",
           "platform": "youtube",
           "video": "I7509bwNIew",
@@ -1156,6 +1243,7 @@
         {
           "key": "C9Uld5Yxh_v",
           "title": "Why Do Birds Migrate?",
+          "slug": "why-do-birds-migrate",
           "date": "2024-07-12",
           "platform": "youtube",
           "video": "jMMku0LmBEw",
@@ -1169,6 +1257,7 @@
         {
           "key": "C9k5Tbgx_Ys",
           "title": "Why Don’t Cardinals Migrate?",
+          "slug": "why-dont-cardinals-migrate",
           "date": "2024-07-18",
           "platform": "youtube",
           "video": "f8VnP43uCfI",
@@ -1182,6 +1271,7 @@
         {
           "key": "C93JZSUx0C2",
           "title": "Why Have Geese Stopped Migrating?",
+          "slug": "why-have-geese-stopped-migrating",
           "date": "2024-07-25",
           "platform": "youtube",
           "video": "4bP9mRIpvrY",
