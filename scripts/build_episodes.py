@@ -113,6 +113,8 @@ def page_shell():
     _, tail = rest.split("</main>", 1)
     head = head.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     head = head.replace(' aria-current="page"', "")
+    # the home page has a longer title of its own; the other pages swap this one for theirs
+    head = re.sub(r"<title>.*?</title>", "<title>Canadianimals</title>", head, count=1, flags=re.S)
     # the home page's share tags; build_site.py fills in each page's own
     head = re.sub(r"<!-- share:start -->.*?<!-- share:end -->",
                   "<!-- share:start -->\n  <!-- share:end -->", head, flags=re.S)

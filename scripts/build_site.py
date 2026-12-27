@@ -53,7 +53,8 @@ def build_about():
     main = (ROOT / "content" / "about.html").read_text()
     main = re.sub(r"<!--.*?-->\s*", "", main, flags=re.S)   # the editing note at the top
     head, tail = shell("/about/", "About — Canadianimals",
-                       "Canadianimals is a short-form web series celebrating Canadian wilderness and wildlife.")
+                       "A childhood catching frogs and turning over logs in search of salamanders evolves into "
+                       "Canadianimals, a web series celebrating Canadian wilderness and wildlife.")
     (ROOT / "about").mkdir(exist_ok=True)
     (ROOT / "about" / "index.html").write_text(f'{head}<main>\n  <h1 class="band">About</h1>\n{main.rstrip()}\n</main>{tail}')
 

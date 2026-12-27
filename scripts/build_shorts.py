@@ -478,8 +478,8 @@ def main():
     head = head.replace('<a href="/episodes/" aria-current="page">', '<a href="/episodes/">')
     head = head.replace('<a href="/shorts/">', '<a href="/shorts/" aria-current="page">', 1)
     head = head.replace("<title>Canadianimals</title>", "<title>Shorts — Canadianimals</title>")
-    head = head.replace('content="Canadianimals is a short-form web series celebrating Canadian wilderness and wildlife."',
-                        'content="Short videos and series from Canadianimals."')
+    head = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="Short videos and series from Canadianimals.">', head)
 
     main_html = f"""<main class="shorts-page">
   <h1 class="band">Shorts</h1>
