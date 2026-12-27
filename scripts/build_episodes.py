@@ -28,7 +28,8 @@ Sections left out (or left empty) simply don't appear on the page.
 
 Shorts tagged with this episode in content/shorts.json ("episode": "<slug>")
 are shown as "Related Shorts" in the notes column, playing in the same pop-up
-player as the Shorts page.
+player as the Shorts page. On those pages, a link in Notes to another short,
+[the words](/shorts/?short=KEY), opens in that pop-up too.
 Supported formatting: paragraphs, *italic*, **bold**, [links](https://...),
 "- " bullet lists and "### " subheadings.
 
@@ -223,6 +224,9 @@ def render(ep, head, tail, related=()):
     </section>""")
         if notes or related or posts:
             body = f"\n      <div class=\"episode__notes-body\">\n{notes_html(notes)}\n      </div>" if notes else ""
+            if related:   # the page has the pop-up player, so links to shorts open in it
+                from build_shorts import SHORT_LINK
+                body = SHORT_LINK.sub(r'<a href="/shorts/?short=\1" data-short="\1">', body)
             # a long column scrolls with the page instead of staying pinned
             extra = " episode__notes--long" if (related or posts or len(notes) > 600) else ""
             parts.append(f"""    <aside class="episode__notes{extra}" aria-labelledby="notes-heading">
