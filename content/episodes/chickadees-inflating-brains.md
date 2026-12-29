@@ -6,7 +6,7 @@ date: "2026-06-01"
 
 ## About
 
-Kicking off a new batch of episodes with the story of how a diminutive bird makes it through the harshest of Canadian winters. While countless other species head south to dodge the deadly weather, black-capped chickadees choose to stick it out instead.
+The story of how a diminutive bird makes it through the harshest of Canadian winters. While countless other species head south to dodge the deadly weather, black-capped chickadees choose to stick it out instead.
 
 How do they do it? They’ve got an arsenal of biological and social adaptations to make it to spring. But maybe the most impressive has to do with how they store and retrieve enough food in a barren landscape. It’s a feat of neuroplasticity so profound it wasn’t believed at first, and an enduring mystery driven by cutting edge science - all in an eleven gram bird.
 
