@@ -266,17 +266,26 @@ def nice_date(iso):
     return f"{d:%B} {d.day}, {d.year}"
 
 
+def synopsis(ep):
+    """The episode's About text for its card, minus links: the whole card is one."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ep["sections"].get("about", ""))
+    return markdown(text, 14)
+
+
 def render_list(episodes, head, tail):
     cards = []
     for ep in episodes:
-        cards.append(f"""        <li class="episode-card">
-          <a href="/episodes/{ep['slug']}/">
+        cards.append(f"""        <li class="episode-feature">
+          <h2 class="episode-feature__title"><a href="/episodes/{ep['slug']}/">{html.escape(ep['title'], quote=False)}</a></h2>
+          <div class="episode-feature__body">
             <div class="episode-card__thumb">
               <img src="/assets/img/youtube/{html.escape(ep['youtube'])}.jpg" alt="" loading="lazy" width="1280" height="720">
               <svg class="episode-card__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </div>
-            <h2 class="episode-card__title">{html.escape(ep['title'], quote=False)}</h2>
-          </a>
+            <div class="episode-feature__text">
+{synopsis(ep)}
+            </div>
+          </div>
         </li>""")
     page_head = head.replace("<title>Canadianimals</title>", "<title>Episodes — Canadianimals</title>")
     page_head = re.sub(r'<meta name="description" content="[^"]*">',
@@ -285,7 +294,7 @@ def render_list(episodes, head, tail):
   <section class="episode-list" aria-labelledby="episodes-heading">
     <h1 class="band" id="episodes-heading">Episodes</h1>
     <div class="latest-episodes__inner">
-      <ul class="episode-grid">
+      <ul class="episode-features">
 {chr(10).join(cards)}
       </ul>
     </div>

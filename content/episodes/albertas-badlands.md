@@ -6,7 +6,7 @@ date: "2026-10-01"
 
 ## About
 
-Alberta is home to an area the size of Portugal that contains some of the most striking terrain in the country. It’s been a source of myths and legends for First Nations, a giant pain in the ass for french explorers, an evolutionary challenge to native plants and animals, and an absolute treasure trove to palaeontologists.
+Alberta is home to an area the size of Portugal that contains some of the most striking terrain in the country. It’s been a source of myths and legends for First Nations, a giant pain for french explorers, an evolutionary challenge to native plants and animals, and an absolute treasure trove to palaeontologists.
 
 ## Notes
 

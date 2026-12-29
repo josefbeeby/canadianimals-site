@@ -329,6 +329,66 @@ a:hover { color: var(--red-dark); }
   .episode-card__play { opacity: 1; }
 }
 
+/* ---------- Episodes page: one wide card per episode, like the About card ---------- */
+
+.episode-features {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.episode-feature {
+  position: relative;
+  padding: clamp(1rem, 1.8vw, 1.5rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: #ebe8e8;
+  border-radius: 4px;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.episode-feature__title {
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--red);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.episode-feature__title a { color: var(--ink); text-decoration: none; transition: color 0.2s ease; }
+.episode-feature__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 4px; }  /* the whole card is the link */
+.episode-feature__title a:focus-visible { outline: none; }
+.episode-feature__title a:focus-visible::after { outline: 3px solid var(--red); outline-offset: 3px; }
+.episode-feature__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.episode-feature__text p { margin: 0 0 1rem; }
+.episode-feature__text p:last-child { margin-bottom: 0; }
+
+.episode-feature:hover,
+.episode-feature:focus-within {
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--red), 0 10px 24px rgba(0, 0, 0, 0.14);
+  transform: translateY(-3px);
+}
+.episode-feature:hover .episode-feature__title a,
+.episode-feature:focus-within .episode-feature__title a { color: var(--red); }
+.episode-feature:hover .episode-card__thumb img,
+.episode-feature:focus-within .episode-card__thumb img { transform: scale(1.04); }
+.episode-feature:hover .episode-card__play,
+.episode-feature:focus-within .episode-card__play { opacity: 1; }
+
+@media (max-width: 860px) {
+  .episode-features { max-width: 560px; margin: 0 auto; }
+  .episode-feature__body { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .episode-feature, .episode-feature:hover, .episode-feature:focus-within { transform: none; transition: none; }
+}
+
 /* ---------- Home: Behind The Scenes (text cards) ---------- */
 
 .latest-posts__inner {
